@@ -181,6 +181,8 @@ function showError(message) {
 ======================================== */
 
 function showResult(data) {
+    console.log("LATEST RESULT:", data);
+    
     loadingMessage.hidden = true;
     errorMessage.hidden = true;
 
