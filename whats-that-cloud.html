@@ -202,9 +202,9 @@
         </section>
 
 
-        <!-- ========================================
-             SCREEN 3: CLOUD RESULT PAGE
-        ======================================== -->
+<!-- ========================================
+     SCREEN 3: CLOUD RESULT PAGE
+======================================== -->
 
 <section
     class="cloud-identification-result"
@@ -217,13 +217,16 @@
         <p>Looking at your clouds...</p>
     </div>
 
+
     <!-- Error Message -->
     <div id="cloud-error" class="cloud-error" role="alert" hidden>
         <p id="cloud-error-message"></p>
+
         <button type="button" id="try-again-button">
             Try Again
         </button>
     </div>
+
 
     <!-- Identified Photo -->
     <div class="identified-photo-frame">
@@ -235,52 +238,44 @@
         >
     </div>
 
-            <!-- AI Cloud Result -->
 
-            <div class="cloud-result-description">
+    <!-- AI Cloud Result -->
+    <div class="cloud-result-description">
 
-            <h1 id="result-cloud-name"></h1>
+        <h2 id="result-cloud-name"></h2>
 
-            <p id="result-introduction" class="result-introduction">
-                Your closest cloud match
-            </p>
+        <p id="result-description"></p>
 
-            <div class="result-detail">
-
-                <h2>What makes it look like this?</h2>
-
-                <p id="result-explanation"></p>
-
-            </div>
-
-        </div>
-
-            <!-- AI Disclaimer -->
-
-            <p class="ai-disclaimer">
-                AI-generated result. The identification may
-                not always be accurate.
-            </p>
+    </div>
 
 
-            <!-- Read Cloud Guide Button -->
+    <!-- AI Disclaimer -->
+    <p class="ai-disclaimer">
+        AI-generated result. The identification may
+        not always be accurate.
+    </p>
 
-            <a
-                href="cloud-guide.html"
-                class="primary-button read-cloud-guide-button"
-            >
-                Read Cloud Guide
-            </a>
 
-            <button
-                type="button"
-                class="secondary-button"
-                id="take-another-picture-button"
-            >
-                Take Another Picture
-            </button>
+    <!-- Read Cloud Guide Button -->
+    <a
+        href="cloud-guide.html"
+        class="primary-button read-cloud-guide-button"
+    >
+        Read Cloud Guide
+    </a>
 
-        </section>
+
+    <!-- Take Another Picture -->
+    <button
+        type="button"
+        class="secondary-button"
+        id="take-another-picture-button"
+    >
+        Take Another Picture
+    </button>
+
+</section>
+
 
     </main>
 
