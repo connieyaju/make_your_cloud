@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>Make Your Cloud</title>
+    <!-- PUT A DESCRIPTION IN HERE -->
+    <meta name="description" content="describe content of the page here...." />
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/make-cloud.js" defer></script>
+  </head>
+  <body>
+    <!-- YOUR HTML GOES HERE -->
+
+
+
+    <!-- ========================================
+         SHARED NAVIGATION
+    ======================================== -->
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+
+        <a href="index.html" class="nav-item">
+            <img
+                src="images/nav_icon_home.svg"
+                alt=""
+                class="nav-icon"
+            >
+            <span class="nav-label">Home</span>
+        </a>
+
+        <a
+            href="make-cloud.html"
+            class="nav-item"
+            aria-current="page"
+        >
+            <img
+                src="images/nav_icon_make_a_cloud.svg"
+                alt=""
+                class="nav-icon"
+            >
+            <span class="nav-label">Make a Cloud</span>
+        </a>
+
+        <a href="whats-that-cloud.html" class="nav-item">
+            <img
+                src="images/nav_icon_whats_that_cloud.svg"
+                alt=""
+                class="nav-icon"
+            >
+            <span class="nav-label">What's That Cloud?</span>
+        </a>
+
+        <a href="cloud-guide.html" class="nav-item">
+            <img
+                src="images/nav_icon_cloud_guide.svg"
+                alt=""
+                class="nav-icon"
+            >
+            <span class="nav-label">Cloud Guide</span>
+        </a>
+
+    </nav>
+
+    <!-- ========================================
+         HEADER: MAKE A CLOUD INTRO
+    ======================================== -->
+
+    <header class="make-cloud-intro">
+
+        <div class="make-cloud-message">
+
+            <!-- Conversation Bubble -->
+
+            <div class="conversation-bubble">
+
+                <img
+                    src="images/conversation_bubble.svg"
+                    alt=""
+                    class="bubble-image"
+                >
+
+                <p class="inviting-text">
+                    Move the sliders and see how your cloud changes!
+
+                    Real clouds are more complex, but this is a fun
+                    and simple way to explore what makes clouds
+                    look different.
+                </p>
+
+            </div>
+
+            <!-- Chameleon Sticker -->
+
+            <img
+                src="images/stickers_chameleon.svg"
+                alt=""
+                class="chameleon-sticker"
+            >
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- ========================================
+             SCREEN 1: MAKE A CLOUD
+        ======================================== -->
+<section
+    class="make-cloud-screen"
+    id="make-cloud-screen"
+    aria-label="Make your own cloud"
+>
+        
+<div
+    class="cloud-canvas"
+    id="cloud-canvas"
+>
+
+    <svg
+        id="generated-cloud"
+        class="generated-cloud"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 50.66 26.94"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Your generated cloud"
+    >
+
+        <!-- ALTITUDE: Move the cloud up or down -->
+        <g id="cloud-position">
+
+            <!-- WIND: Stretch the cloud horizontally -->
+            <g id="cloud-stretch">
+
+                <!-- TEMPERATURE: Prepare the cloud shape for adjustment -->
+                <g id="cloud-shape">
+
+                    <!-- HUMIDITY: Control cloud opacity -->
+                    <path
+                        id="cloud-outline"
+                        d="M6.02,26.94h37.83c3.75,0,6.81-3.05,6.81-6.81,0-2.77-1.71-5.26-4.24-6.3-.26-4.64-4.11-8.34-8.82-8.34-1.18,0-2.34.24-3.43.7-1.7-3.75-5.43-6.2-9.62-6.2-4.72,0-8.83,3.14-10.14,7.59-4.75-.6-8.86,2.88-9.36,7.4-2.87.46-5.07,2.95-5.07,5.94,0,3.32,2.7,6.02,6.02,6.02Z"
+                        fill="#fff"
+                        fill-opacity="1"
+                    />
+
+                </g>
+
+            </g>
+
+        </g>
+
+    </svg>
+
+</div>
+
+
+
+<!-- ========================================
+     CLOUD CONTROLS
+======================================== -->
+
+<div class="cloud-controls">
+
+    <!-- TEMPERATURE -->
+
+    <div class="slider-control">
+
+        <span class="slider-top-label">Warm</span>
+
+        <div class="slider-track">
+            <input
+                type="range"
+                id="temperature-slider"
+                name="temperature"
+                min="1"
+                max="4"
+                step="1"
+                value="2"
+            >
+        </div>
+
+        <span class="slider-bottom-label">Cold</span>
+
+        <label for="temperature-slider">
+            Temperature
+        </label>
+
+    </div>
+
+
+    <!-- HUMIDITY -->
+
+    <div class="slider-control">
+
+        <span class="slider-top-label">Humid</span>
+
+        <div class="slider-track">
+            <input
+                type="range"
+                id="humidity-slider"
+                name="humidity"
+                min="1"
+                max="4"
+                step="1"
+                value="2"
+            >
+        </div>
+
+        <span class="slider-bottom-label">Dry</span>
+
+        <label for="humidity-slider">
+            Humidity
+        </label>
+
+    </div>
+
+
+    <!-- ALTITUDE -->
+
+    <div class="slider-control">
+
+        <span class="slider-top-label">High</span>
+
+        <div class="slider-track">
+            <input
+                type="range"
+                id="altitude-slider"
+                name="altitude"
+                min="1"
+                max="4"
+                step="1"
+                value="2"
+            >
+        </div>
+
+        <span class="slider-bottom-label">Low</span>
+
+        <label for="altitude-slider">
+            Altitude
+        </label>
+
+    </div>
+
+
+    <!-- WIND -->
+
+    <div class="slider-control">
+
+        <span class="slider-top-label">Windy</span>
+
+        <div class="slider-track">
+            <input
+                type="range"
+                id="wind-slider"
+                name="wind"
+                min="1"
+                max="4"
+                step="1"
+                value="2"
+            >
+        </div>
+
+        <span class="slider-bottom-label">Calm</span>
+
+        <label for="wind-slider">
+            Wind
+        </label>
+
+    </div>
+
+</div>
+
+ 
+
+            <!-- Making Screen Buttons -->
+
+            <div class="make-cloud-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="reset-cloud-button"
+                >
+                    Start Again
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="make-my-cloud-button"
+                >
+                    Make My Cloud
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SCREEN 2: CLOUD RESULT
+        ======================================== -->
+
+        <section
+            class="make-cloud-result"
+            id="make-cloud-result"
+            aria-label="Your cloud result"
+            hidden
+        >
+
+            <!-- Cloud Type Name -->
+
+            <div class="cloud-result-heading">
+
+                <h2 id="cloud-type-name" aria-live="polite">
+                </h2>
+
+            </div>
+
+
+            <!-- Generated Cloud Result -->
+            <div
+                class="cloud-result-canvas"
+                id="cloud-result-canvas"
+            >
+            </div>
+
+
+            <!-- Matching Cloud Description -->
+
+            <div class="cloud-description-card">
+
+                <p
+                    id="cloud-result-description"
+                    aria-live="polite"
+                >
+                    Your cloud description will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Result Screen Buttons -->
+
+            <div class="cloud-result-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="start-again-button"
+                >
+                    Start Again
+                </button>
+
+                <a
+                    href="whats-that-cloud.html"
+                    class="primary-button"
+                >
+                    What's That Cloud?
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
+  </body>
+</html>

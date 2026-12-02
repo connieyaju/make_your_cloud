@@ -1,11 +1,2107 @@
-/* ===== YOUR CSS GOES HERE ===== */
-/* ===== START BY IMPORTING YOUR FONTS ===== */ 
-/* ===== NEXT WRITE GLOBAL STYLES, THEN USE MEDIA QUERIES FOR LAYOUT/STYLE ADJUSTMENTS ===== */
-/* ===== STARTER CSS BELOW FOR body AND p IS JUST AN EXAMPLE... YOU MAY DELETE IT ===== */
+/* ========================================
+DESIGN SYSTEM
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&display=swap');
+
+:root {
+    /* Colors */
+    --white: #FFFFFF;
+    --dark-green: #43828F;
+    --dark-blue: #4940B2;
+    --light-green: #EAFCFF;
+    --orange: #F4A427;
+    --dark-orange: #F36D32;
+    --blue: #71B9DD;
+    --red-orange: #F26C31;
+
+
+
+    /* Fonts */
+    --font-main: 'Grandstander', sans-serif;
+    --font-special: 'Cotton', sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Navigation */
+    --nav-height: clamp(5.5rem, 17vw, 7rem);
+}
+
+
+/* ========================================
+RESET & GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    background: magenta;
+    min-block-size: 100vh;
+    padding-block-end: var(--nav-height);
+
+    background-image: url("../images/mint_sprinkle_bg.svg");
+    background-repeat: repeat;
+
+    color: #000;
+    font-family: var(--font-main);
 }
-p {
-    font-size: 2em;
+
+img {
+    display: block;
+    max-inline-size: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+LANDING HEADER
+======================================== */
+
+.site-header {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 1135 / 625;
+
+    background-image: url("../images/landing_page_visual.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.landing-heading {
+    position: absolute;
+    inset-inline-start: 3%;
+    inset-block-end: 4%;
+    inline-size: 40%;
+
+    color: var(--white);
+    font-family: var(--font-special);
+    font-size: clamp(1rem, 4.5vw, 3.15rem);
+    line-height: 1.4;
+}
+
+
+/* ========================================
+NAVIGATION
+======================================== */
+
+.bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 1000;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+
+    inline-size: 100%;
+    min-block-size: var(--nav-height);
+    padding-block: 0.5rem;
+    padding-inline: 0.5rem;
+
+    background-color: var(--light-green);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-inline-size: 0;
+    gap: 0.25rem;
+
+    font-family: var(--font-special);
+    font-size: clamp(0.7rem, 3vw, 1rem);
+    line-height: 1.15;
+    text-align: center;
+    text-transform: uppercase;
+
+    transition:
+        transform 0.25s ease,
+        filter 0.25s ease;
+}
+
+.nav-icon {
+    inline-size: clamp(2.5rem, 13vw, 3.75rem);
+    block-size: clamp(2.5rem, 12vw, 3.25rem);
+    object-fit: contain;
+
+    transition: transform 0.25s ease;
+}
+
+.nav-label {
+    display: block;
+}
+
+/* Hover */
+@media (hover: hover) and (pointer: fine) {
+    .nav-item:hover {
+        transform: translateY(-0.5rem) scale(1.05);
+        filter: drop-shadow(0 0.25rem 0.2rem rgba(0, 0, 0, 0.15));
+    }
+
+    .nav-item:hover .nav-icon {
+        transform: scale(1.08);
+    }
+}
+
+/* Click and keyboard feedback */
+.nav-item:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.nav-item:focus-visible {
+    outline: 0.2rem solid var(--orange);
+    outline-offset: 0.25rem;
+    border-radius: 0.5rem;
+}
+
+
+/* ========================================
+INVITING SECTION
+======================================== */
+
+.inviting-section {
+    display: flex;
+    justify-content: center;
+
+    inline-size: 100%;
+    padding-block: clamp(3rem, 8vw, 8rem);
+    padding-inline: 4%;
+}
+
+.inviting-illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    max-inline-size: 90rem;
+    margin-inline: auto;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.conversation-bubble {
+    position: relative;
+    align-self: center;
+
+    inline-size: clamp(60rem, 195vw, 165rem);
+    max-inline-size: 100%;
+}
+
+.bubble-image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.inviting-text {
+    position: absolute;
+    inset-block-start: 43%;
+    inset-inline-start: 50%;
+    inline-size: 68%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: var(--font-main);
+    font-size: clamp(1rem, 2.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.dinosaur-sticker {
+    display: block;
+    align-self: flex-start;
+
+    inline-size: clamp(10rem, 28vw, 23rem);
+    block-size: auto;
+    margin-inline-start: 8%;
+}
+
+
+/* ========================================
+MAKE A CLOUD BUTTON
+======================================== */
+
+.make-cloud-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: 100%;
+    padding-block: clamp(4rem, 12vw, 7rem);
+    padding-inline: 1.25rem;
+}
+
+.make-cloud-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: 62%;
+    max-inline-size: 19rem;
+    min-block-size: clamp(4.5rem, 19vw, 6rem);
+
+    border-radius: 1.5rem;
+    background-color: var(--dark-blue);
+    color: var(--white);
+
+    font-family: var(--font-special);
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    text-align: center;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Hover */
+@media (hover: hover) and (pointer: fine) {
+    .make-cloud-button:hover {
+        background-color: var(--dark-orange);
+        transform: translateY(-0.5rem);
+    }
+}
+
+/* Click and keyboard feedback */
+.make-cloud-button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.make-cloud-button:focus-visible {
+    outline: 0.2rem solid var(--dark-green);
+    outline-offset: 0.25rem;
+}
+
+
+/* ========================================
+FOOTER
+======================================== */
+
+.site-footer {
+    inline-size: 100%;
+    padding-block: 1.5rem;
+    padding-inline: 7%;
+
+    background-color: var(--dark-blue);
+    color: var(--white);
+
+    font-family: var(--font-main);
+    font-size: clamp(0.625rem, 2.5vw, 0.875rem);
+    line-height: 1.2;
+}
+
+.footer-disclaimer {
+    margin-block-end: 0.75rem;
+}
+
+.footer-references,
+.footer-attribution {
+    margin-block-end: 0.5rem;
+}
+
+.site-footer h2 {
+    font-size: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.site-footer ul {
+    padding-inline-start: 1.1rem;
+    list-style-type: disc;
+}
+
+.site-footer a {
+    text-decoration: underline;
+}
+
+.site-footer a:hover {
+    color: var(--orange);
+}
+
+
+/* ========================================
+RESPONSIVE: MOBILE
+======================================== */
+
+@media (max-width: 599px) {
+    /* Landing header */
+    .site-header {
+        inline-size: 100%;
+        aspect-ratio: 4 / 5;
+        background-size: cover;
+        background-position: center center;
+    }
+
+    .landing-heading {
+        inset-inline-start: 6%;
+        inset-block-end: 6%;
+        inline-size: 40%;
+
+        font-size: clamp(1.25rem, 6vw, 2rem);
+        line-height: 1.35;
+    }
+
+    /* Inviting section */
+    .inviting-section {
+        padding-block: 3rem;
+        padding-inline: 3%;
+    }
+
+    .inviting-illustration {
+        gap: 1.5rem;
+    }
+
+    .conversation-bubble {
+        inline-size: 100%;
+    }
+
+    .inviting-text {
+        inline-size: 68%;
+        font-size: clamp(0.9rem, 4vw, 1.3rem);
+    }
+
+    .dinosaur-sticker {
+        inline-size: clamp(9rem, 48vw, 13rem);
+        margin-inline-start: 2%;
+    }
+}
+
+
+/* ========================================
+RESPONSIVE: TABLET AND UP
+======================================== */
+
+@media (min-width: 600px) {
+    :root {
+        --nav-height: 7rem;
+    }
+
+    .landing-heading {
+        inset-inline-start: 11%;
+        inset-block-end: 7%;
+        inline-size: 40%;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .inviting-section {
+        min-block-size: 42rem;
+    }
+
+    .inviting-content {
+        max-inline-size: 36rem;
+        gap: 1.5rem;
+    }
+
+    .conversation-bubble {
+        inline-size: 65%;
+    }
+
+    .inviting-text {
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .make-cloud-button {
+        inline-size: 55%;
+        min-block-size: 6.25rem;
+        font-size: 2rem;
+    }
+
+    .site-footer {
+        padding-block: 2rem;
+        padding-inline: 8%;
+        font-size: 0.875rem;
+    }
+
+    .nav-icon {
+        inline-size: 4rem;
+        block-size: 3.5rem;
+    }
+
+    .nav-item {
+        font-size: 1rem;
+    }
+}
+
+
+/* ========================================
+RESPONSIVE: DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+    body {
+        padding-block-end: 0;
+    }
+
+/* Desktop navigation */
+.bottom-nav {
+    position: static;
+    inset-block-start: 0;
+    z-index: 1000;
+
+    inline-size: 100%;
+    min-block-size: 7rem;
+
+    padding-block: 1rem;
+    padding-inline: 8%;
+
+    background-color: var(--light-green);
+}
+
+    .nav-item {
+        gap: 0.4rem;
+        font-size: 1.125rem;
+    }
+
+    .nav-icon {
+        inline-size: 4.5rem;
+        block-size: 4rem;
+    }
+
+    /* Landing header */
+    .landing-heading {
+        inset-inline-start: 10%;
+        inset-block-end: 8%;
+        inline-size: 35%;
+        max-inline-size: 34rem;
+
+        font-size: clamp(2.5rem, 4vw, 3.625rem);
+    }
+
+    /* Inviting section */
+    .inviting-section {
+        min-block-size: 44rem;
+        padding-block: 4rem;
+        padding-inline: 2rem;
+    }
+
+    .inviting-content {
+        max-inline-size: 38rem;
+        gap: 1.5rem;
+    }
+
+    .conversation-bubble {
+        inline-size: 75%;
+        max-inline-size: 27rem;
+    }
+
+    .inviting-text {
+        font-size: clamp(1.5rem, 2vw, 1.75rem);
+    }
+
+    .dinosaur-sticker {
+        inline-size: clamp(28rem, 35vw, 38rem);
+        margin-inline-start: 5%;
+    }
+
+    /* Make a cloud button */
+    .make-cloud-button {
+        inline-size: 55%;
+        max-inline-size: 21rem;
+        min-block-size: 6.5rem;
+        font-size: 2.25rem;
+    }
+
+    /* Footer */
+    .site-footer {
+        padding-block: 2.25rem;
+        padding-inline: 8%;
+        font-size: 0.875rem;
+    }
+}
+
+
+/* ========================================
+RESPONSIVE: SMALL PHONES
+======================================== */
+
+@media (max-width: 360px) {
+    :root {
+        --nav-height: 5.5rem;
+    }
+
+    .landing-heading {
+        font-size: 1rem;
+    }
+
+    .inviting-section {
+        min-block-size: 28rem;
+        padding-block: 2rem;
+        padding-inline: 0.75rem;
+    }
+
+    .conversation-bubble {
+        inline-size: 85%;
+    }
+
+    .inviting-text {
+        font-size: 0.875rem;
+    }
+
+    .dinosaur-sticker {
+        inline-size: 38%;
+    }
+
+    .make-cloud-button {
+        inline-size: 70%;
+        min-block-size: 4.5rem;
+        border-radius: 1.25rem;
+        font-size: 1.375rem;
+    }
+
+    .site-footer {
+        font-size: 0.625rem;
+    }
+
+    .nav-icon {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+    }
+
+    .nav-item {
+        font-size: 0.6875rem;
+    }
+}
+
+
+/* ========================================
+ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-item,
+    .nav-icon,
+    .make-cloud-button {
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+/* ========================================
+   MAKE A CLOUD — INTRO
+======================================== */
+
+.make-cloud-intro {
+    inline-size: 100%;
+    padding-block: clamp(2rem, 5vw, 4rem) 1rem;
+    padding-inline: 4%;
+}
+
+.make-cloud-message {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 45rem;
+    margin-inline: auto;
+    padding-block-end: clamp(3rem, 8vw, 5rem);
+}
+
+/* Conversation bubble */
+
+.make-cloud-message .conversation-bubble {
+    position: relative;
+    inline-size: 90%;
+    margin-inline: auto;
+}
+
+.make-cloud-message .bubble-image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.make-cloud-message .inviting-text {
+    position: absolute;
+    inset-block-start: 43%;
+    inset-inline-start: 50%;
+    inline-size: 68%;
+    transform: translate(-50%, -50%);
+
+    font-family: var(--font-main);
+    font-size: clamp(0.85rem, 2.5vw, 1.3rem);
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* Chameleon sticker */
+
+.chameleon-sticker {
+    position: absolute;
+    inline-size: clamp(5rem, 18vw, 9rem);
+    block-size: auto;
+
+    inset-inline-start: 5%;
+    inset-block-end: 0;
+}
+
+
+/* ========================================
+   MAKE A CLOUD — MAKING SCREEN
+======================================== */
+
+.make-cloud-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    gap: 0.75rem;
+
+    padding-block: 0.5rem 2rem;
+    padding-inline: 4%;
+}
+
+/* Cloud canvas */
+
+.cloud-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: min(82vw, 32rem);
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background-color: var(--blue);
+    background-image: url("../images/cloud-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 5px solid var(--white);
+    border-radius: 14px;
+}
+.generated-cloud {
+    display: block;
+    inline-size: 65%;
+    block-size: auto;
+    flex-shrink: 0;
+    overflow: visible;
+}
+/* ========================================
+   CLOUD CONTROLS
+======================================== */
+
+.cloud-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+
+    inline-size: min(82vw, 32rem);
+
+    padding-block: 1.5rem 1rem;
+    padding-inline: 0.75rem;
+
+    background-color: var(--white);
+}
+
+
+/* ========================================
+   INDIVIDUAL SLIDER
+======================================== */
+
+.slider-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    min-inline-size: 0;
+
+    gap: 0.5rem;
+
+    font-family: var(--font-main);
+    text-align: center;
+}
+
+/* ========================================
+   SLIDER LABELS
+======================================== */
+
+.slider-top-label,
+.slider-bottom-label {
+    display: block;
+
+    font-size: clamp(0.65rem, 2vw, 0.9rem);
+    line-height: 1.2;
+    text-transform: lowercase;
+}
+
+.slider-top-label {
+    margin-block-end: 0.5rem;
+}
+
+.slider-bottom-label {
+    margin-block-start: 0.5rem;
+}
+
+/* Slider name */
+
+.slider-control label {
+    display: block;
+
+    margin-block-start: 0.25rem;
+
+    font-size: clamp(0.65rem, 2vw, 0.9rem);
+    text-transform: none;
+    white-space: nowrap;
+}
+
+/* ========================================
+   VERTICAL SLIDER TRACK CONTAINER
+======================================== */
+
+.slider-track {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: 2rem;
+    block-size: 7rem;
+}
+
+
+/* ========================================
+   RANGE INPUT
+======================================== */
+
+.slider-track input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+
+    inline-size: 7rem;
+    block-size: 2rem;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    transform: translate(-50%, -50%) rotate(-90deg);
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   ORANGE TRACK — CHROME / SAFARI
+======================================== */
+
+.slider-track input[type="range"]::-webkit-slider-runnable-track {
+    inline-size: 100%;
+    block-size: 0.65rem;
+
+    background: var(--red-orange);
+
+    border: 1px solid #000;
+    border-radius: 1px;
+}
+
+
+/* ========================================
+   ORANGE TRACK — FIREFOX
+======================================== */
+
+.slider-track input[type="range"]::-moz-range-track {
+    inline-size: 100%;
+    block-size: 0.65rem;
+
+    background: var(--red-orange);
+
+    border: 1px solid #000;
+    border-radius: 1px;
+}
+
+
+/* ========================================
+   BLUE HANDLE — CHROME / SAFARI
+======================================== */
+
+.slider-track input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+
+    margin-block-start: calc((0.65rem - 1.5rem) / 2);
+
+    background: var(--blue);
+
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+
+/* ========================================
+   BLUE HANDLE — FIREFOX
+======================================== */
+
+.slider-track input[type="range"]::-moz-range-thumb {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+
+    background: var(--blue);
+
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .cloud-controls {
+        inline-size: min(75vw, 42rem);
+
+        padding-block: 2rem;
+        padding-inline: 1.5rem;
+    }
+
+    .slider-track {
+        block-size: 8rem;
+    }
+
+    .slider-track input[type="range"] {
+        inline-size: 8rem;
+    }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .cloud-controls {
+        inline-size: min(65vw, 48rem);
+
+        padding-block: 2rem;
+        padding-inline: 2rem;
+    }
+
+    .slider-track {
+        block-size: 9rem;
+    }
+
+    .slider-track input[type="range"] {
+        inline-size: 9rem;
+    }
+
+    .slider-track input[type="range"]::-webkit-slider-thumb {
+        inline-size: 1.8rem;
+        block-size: 1.8rem;
+
+        margin-block-start: calc((0.65rem - 1.8rem) / 2);
+    }
+
+    .slider-track input[type="range"]::-moz-range-thumb {
+        inline-size: 1.8rem;
+        block-size: 1.8rem;
+    }
+}
+
+/* ========================================
+   MAKING SCREEN BUTTONS
+======================================== */
+
+.make-cloud-actions,
+.cloud-result-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+    inline-size: 100%;
+
+    padding-block: 0.25rem;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-inline-size: 7rem;
+    min-block-size: 2.5rem;
+
+    padding-block: 0.65rem;
+    padding-inline: 1.25rem;
+
+    border: none;
+    border-radius: 2rem;
+
+    background-color: var(--dark-blue);
+    color: var(--white);
+
+    font-family: var(--font-special);
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    text-align: center;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .primary-button:hover,
+    .secondary-button:hover {
+        background-color: var(--dark-orange);
+        transform: translateY(-0.25rem);
+    }
+}
+
+.primary-button:active,
+.secondary-button:active {
+    transform: scale(0.97);
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MAKE A CLOUD — RESULT SCREEN
+======================================== */
+
+.make-cloud-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    gap: 1rem;
+
+    padding-block: 1rem 3rem;
+    padding-inline: 4%;
+}
+
+/* Result heading bubble */
+
+.cloud-result-heading {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: min(90%, 38rem);
+    aspect-ratio: 1.8 / 1;
+
+    padding-inline: 12%;
+    isolation: isolate;
+}
+
+.cloud-result-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("../images/conversation_bubble.svg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.cloud-result-heading h2 {
+    font-family: var(--font-main);
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+}
+
+
+/* Result cloud canvas */
+
+.cloud-result-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: min(82vw, 32rem);
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background-color: var(--blue);
+    background-image: url("../images/cloud-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 5px solid var(--white);
+    border-radius: 14px;
+}
+
+.result-cloud {
+    display: block;
+    inline-size: 65%;
+    block-size: auto;
+    object-fit: contain;
+}
+
+
+/* Cloud description */
+
+.cloud-description-card {
+    inline-size: min(85%, 34rem);
+
+    padding-block: 2rem;
+    padding-inline: 1.25rem;
+
+    background-color: var(--white);
+    color: #000;
+
+    border-radius: 50px 0 0 50px;
+
+    font-family: var(--font-main);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    line-height: 1.25;
+}
+
+.cloud-description-card p + p {
+    margin-block-start: 1rem;
+}
+
+.make-cloud-intro.result-active {
+    display: none;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .make-cloud-message {
+        max-inline-size: 48rem;
+    }
+
+    .make-cloud-message .conversation-bubble {
+        inline-size: 80%;
+    }
+
+    .chameleon-sticker {
+        inline-size: clamp(8rem, 15vw, 11rem);
+        inset-inline-start: 8%;
+    }
+
+    .make-cloud-screen {
+        gap: 1.25rem;
+        padding-block-end: 3rem;
+    }
+
+    .cloud-canvas,
+    .cloud-controls,
+    .cloud-result-canvas {
+        inline-size: min(70vw, 34rem);
+    }
+
+    .cloud-controls {
+        padding-block: 2rem 1.5rem;
+        padding-inline: 1.5rem;
+    }
+
+    .slider-control input[type="range"] {
+        block-size: 8rem;
+    }
+
+    .slider-control input[type="range"]::-webkit-slider-thumb {
+        inline-size: 1.7rem;
+        block-size: 1.7rem;
+    }
+
+    .slider-control input[type="range"]::-moz-range-thumb {
+        inline-size: 1.7rem;
+        block-size: 1.7rem;
+    }
+
+    .make-cloud-actions,
+    .cloud-result-actions {
+        gap: 1rem;
+    }
+
+    .primary-button,
+    .secondary-button {
+        min-inline-size: 8rem;
+        min-block-size: 3rem;
+    }
+
+    .make-cloud-result {
+        gap: 1.5rem;
+        padding-block: 2rem 4rem;
+    }
+
+    .cloud-result-heading {
+        inline-size: min(80%, 42rem);
+    }
+
+    .cloud-description-card {
+        inline-size: min(80%, 38rem);
+        padding-block: 2.5rem;
+        padding-inline: 2rem;
+    }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .make-cloud-intro {
+        padding-block-start: 3rem;
+    }
+
+    .make-cloud-message {
+        max-inline-size: 55rem;
+    }
+
+    .make-cloud-message .conversation-bubble {
+        inline-size: 75%;
+    }
+
+    .make-cloud-message .inviting-text {
+        font-size: clamp(1.25rem, 1.5vw, 1.75rem);
+    }
+
+    .chameleon-sticker {
+        inline-size: clamp(10rem, 12vw, 13rem);
+        inset-inline-start: 10%;
+    }
+
+    .make-cloud-screen {
+        gap: 1.5rem;
+    }
+
+    .cloud-canvas,
+    .cloud-controls,
+    .cloud-result-canvas {
+        inline-size: min(45vw, 34rem);
+    }
+
+    .cloud-controls {
+        padding-block: 2rem;
+        padding-inline: 2rem;
+    }
+
+    .slider-control input[type="range"] {
+        block-size: 9rem;
+    }
+
+    .slider-control input[type="range"]::-webkit-slider-thumb {
+        inline-size: 1.8rem;
+        block-size: 1.8rem;
+    }
+
+    .slider-control input[type="range"]::-moz-range-thumb {
+        inline-size: 1.8rem;
+        block-size: 1.8rem;
+    }
+
+    .make-cloud-result {
+        gap: 2rem;
+    }
+
+    .cloud-result-heading {
+        inline-size: min(55vw, 42rem);
+    }
+
+    .cloud-result-heading h2 {
+        font-size: clamp(1.5rem, 2vw, 2rem);
+    }
+
+    .cloud-description-card {
+        inline-size: min(50vw, 38rem);
+        padding-block: 2.5rem;
+        padding-inline: 2.5rem;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .primary-button,
+    .secondary-button {
+        transition: none;
+    }
+}
+
+/* ========================================
+   HIDDEN ELEMENTS
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+
+
+
+
+
+
+/* ========================================
+   WHAT'S THAT CLOUD — GENERAL
+======================================== */
+
+.whats-that-cloud-page {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* ========================================
+   SCREEN 1 — CAMERA PAGE
+======================================== */
+
+.cloud-camera-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    min-block-size: 80vh;
+
+    padding-block: 2rem 3rem;
+    padding-inline: 4%;
+}
+
+
+/* ========================================
+   CAMERA INTRO
+======================================== */
+
+.whats-that-intro {
+    inline-size: 100%;
+    padding-block: 1rem 0;
+}
+
+.whats-that-message {
+    position: relative;
+
+    inline-size: 100%;
+    max-inline-size: 42rem;
+
+    margin-inline: auto;
+    padding-block-end: clamp(3rem, 8vw, 5rem);
+}
+
+/* Conversation bubble */
+
+.whats-that-message .conversation-bubble {
+    position: relative;
+
+    inline-size: 90%;
+    margin-inline: auto;
+}
+
+.whats-that-message .bubble-image {
+    display: block;
+
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.whats-that-message .inviting-text {
+    position: absolute;
+
+    inset-block-start: 43%;
+    inset-inline-start: 50%;
+
+    inline-size: 68%;
+
+    transform: translate(-50%, -50%);
+
+    font-family: var(--font-main);
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* Dog sticker */
+
+.dog-sticker {
+    position: absolute;
+
+    inline-size: clamp(7rem, 22vw, 11rem);
+    block-size: auto;
+
+    inset-inline-start: 3%;
+    inset-block-end: 0;
+}
+
+
+/* ========================================
+   CAMERA BUTTON
+======================================== */
+
+.camera-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: 100%;
+    margin-block-start: clamp(2rem, 8vw, 5rem);
+}
+
+.camera-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.65rem;
+
+    inline-size: fit-content;
+    min-inline-size: 0;
+
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+}
+
+/* Camera icon */
+
+.camera-button-icon {
+    display: block;
+
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+
+    object-fit: contain;
+
+    /* Make the icon white */
+    filter: brightness(0) invert(1);
+}
+
+
+/* ========================================
+   SCREEN 2 — PHOTO PREVIEW
+======================================== */
+
+.photo-preview-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    min-block-size: 80vh;
+
+    gap: 1.25rem;
+
+    padding-block: 2rem 4rem;
+    padding-inline: 4%;
+}
+
+
+/* Photo preview frame */
+
+.photo-preview-frame {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: min(75vw, 22rem);
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border: 5px solid var(--white);
+    border-radius: 14px;
+
+    background-color: transparent;
+}
+
+/* Selected photo */
+
+.photo-preview-image {
+    position: absolute;
+    inset: 0;
+
+    inline-size: 100%;
+    block-size: 100%;
+
+    object-fit: cover;
+}
+
+/* Placeholder */
+
+.photo-preview-placeholder {
+    position: relative;
+    z-index: 1;
+
+    font-family: var(--font-special);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+
+    pointer-events: none;
+}
+
+/* Preview actions */
+
+.photo-preview-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    inline-size: 100%;
+    gap: 0.75rem;
+}
+
+.photo-preview-actions .secondary-button {
+    min-inline-size: 0;
+}
+
+
+/* Privacy disclaimer */
+
+.photo-privacy-message {
+    inline-size: min(85%, 22rem);
+
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+
+    background-color: var(--light-green);
+    border: 4px solid var(--white);
+    border-radius: 14px;
+
+    font-family: var(--font-main);
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+
+/* Confirm button */
+
+.confirm-photo-button {
+    border-radius: 0.4rem 0 0 0.4rem;
+    clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
+    padding-inline-end: 2rem;
+}
+
+
+/* ========================================
+   SCREEN 3 — RESULT PAGE
+======================================== */
+
+.cloud-identification-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    min-block-size: 80vh;
+
+    gap: 1.25rem;
+
+    padding-block: 2rem 3rem;
+    padding-inline: 4%;
+}
+
+
+/* Result photo frame */
+
+.identified-photo-frame {
+    position: relative;
+
+    inline-size: min(85vw, 22rem);
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border: 5px solid var(--white);
+    border-radius: 14px;
+}
+
+.result-photo-image {
+    display: block;
+
+    inline-size: 100%;
+    block-size: 100%;
+
+    object-fit: cover;
+}
+
+
+/* ========================================
+   AI RESULT DESCRIPTION CARD
+======================================== */
+
+.cloud-result-description {
+    inline-size: min(85vw, 22rem);
+
+    padding-block: 1.25rem 1.5rem;
+    padding-inline: 1rem;
+
+    background-color: var(--white);
+    color: #000;
+
+    border-radius: 14px;
+
+    font-family: var(--font-main);
+}
+
+
+/* Cloud name */
+
+#result-cloud-name {
+    margin: 0;
+
+    font-family: var(--font-main);
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+
+/* Introduction */
+
+#result-introduction {
+    margin-block-start: 0.25rem;
+    margin-block-end: 0;
+
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+
+/* Explanation section */
+
+.result-detail {
+    margin: 0;
+}
+
+.result-detail h2 {
+    margin: 0;
+
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#result-explanation {
+    margin: 0;
+
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+
+/* AI disclaimer */
+
+.ai-disclaimer {
+    inline-size: min(85vw, 22rem);
+
+    margin: 0;
+
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+
+/* Read Cloud Guide button */
+
+.read-cloud-guide-button {
+    margin-block-start: 0.5rem;
+}
+
+
+/* ========================================
+   HIDDEN SCREENS
+======================================== */
+
+.whats-that-cloud-page [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   LOADING AND ERROR MESSAGES
+======================================== */
+
+.cloud-loading,
+.cloud-error {
+    inline-size: min(85%, 22rem);
+    padding: 1rem;
+
+    background-color: var(--light-green);
+    border: 3px solid var(--white);
+    border-radius: 14px;
+
+    font-family: var(--font-main);
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.cloud-loading {
+    color: var(--dark-blue);
+}
+
+.cloud-error {
+    color: var(--dark-orange);
+}
+
+.cloud-error button {
+    margin-block-start: 0.75rem;
+}
+
+
+/* Accessibility status message */
+
+#cloud-status {
+    position: absolute;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .cloud-camera-page {
+        padding-block: 3rem 4rem;
+    }
+
+    .whats-that-message {
+        max-inline-size: 48rem;
+    }
+
+    .whats-that-message .conversation-bubble {
+        inline-size: 80%;
+    }
+
+    .whats-that-message .inviting-text {
+        font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+
+    .dog-sticker {
+        inline-size: clamp(9rem, 17vw, 12rem);
+        inset-inline-start: 8%;
+    }
+
+    .camera-action {
+        margin-block-start: 4rem;
+    }
+
+    .photo-preview-frame {
+        inline-size: min(55vw, 25rem);
+    }
+
+    .photo-preview-page {
+        gap: 1.5rem;
+        padding-block: 3rem 5rem;
+    }
+
+    .cloud-identification-result {
+        gap: 1.5rem;
+        padding-block: 3rem 4rem;
+    }
+
+    .identified-photo-frame,
+    .cloud-result-description,
+    .ai-disclaimer {
+        inline-size: min(60vw, 25rem);
+    }
+
+    #result-cloud-name {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+    }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .cloud-camera-page {
+        padding-block: 4rem 5rem;
+    }
+
+    .whats-that-message {
+        max-inline-size: 55rem;
+    }
+
+    .whats-that-message .conversation-bubble {
+        inline-size: 75%;
+    }
+
+    .whats-that-message .inviting-text {
+        font-size: clamp(1.5rem, 2vw, 2rem);
+    }
+
+    .dog-sticker {
+        inline-size: clamp(11rem, 13vw, 15rem);
+        inset-inline-start: 10%;
+    }
+
+    .camera-action {
+        margin-block-start: 5rem;
+    }
+
+    .photo-preview-frame {
+        inline-size: min(35vw, 28rem);
+    }
+
+    .photo-preview-page {
+        gap: 1.75rem;
+        padding-block: 4rem 5rem;
+    }
+
+    .cloud-identification-result {
+        gap: 1.75rem;
+        padding-block: 4rem 5rem;
+    }
+
+    .identified-photo-frame,
+    .cloud-result-description,
+    .ai-disclaimer {
+        inline-size: min(35vw, 28rem);
+    }
+
+    #result-cloud-name {
+        font-size: clamp(2.75rem, 3.5vw, 3.75rem);
+    }
+
+    .cloud-result-description {
+        padding-block: 1.5rem 2rem;
+        padding-inline: 1.25rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   CLOUD GUIDE — MAIN LAYOUT
+======================================== */
+
+.cloud-guide-page {
+    display: flex;
+    justify-content: center;
+
+    inline-size: 100%;
+    min-block-size: 100vh;
+
+    padding-block: clamp(2rem, 6vw, 5rem);
+    padding-inline: 4%;
+}
+
+.cloud-carousel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+    max-inline-size: 32rem;
+
+    gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+
+/* ========================================
+   CLOUD CARD
+======================================== */
+
+.cloud-guide-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    inline-size: 100%;
+
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+    padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+
+    background-color: var(--blue);
+
+    border: 10px solid var(--white);
+    border-radius: clamp(7px, 1vw, 10px);
+}
+
+
+/* ========================================
+   CLOUD NAME — RECTANGLE
+======================================== */
+
+.cloud-card-name {
+    display: inline-flex;
+    align-items: center;
+
+    inline-size: 85%;
+    max-inline-size: 100%;
+
+    padding-block: clamp(0.5rem, 1.2vw, 0.75rem);
+    padding-inline: clamp(0.75rem, 1.8vw, 1.25rem);
+
+    margin-block-end: clamp(0.4rem, 1vw, 0.75rem);
+
+    background-color: var(--dark-blue);
+    border-radius: clamp(7px, 1vw, 10px);
+}
+
+.cloud-card-name h1 {
+    margin: 0;
+
+    color: var(--white);
+    font-family: var(--font-main);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+/* ========================================
+   CLOUD IMAGE
+======================================== */
+
+.cloud-card-image {
+    inline-size: 85%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border: clamp(2px, 0.3vw, 3px) solid var(--dark-blue);
+
+    border-start-start-radius: clamp(10px, 1.5vw, 15px);
+    border-end-start-radius: clamp(10px, 1.5vw, 15px);
+
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.cloud-card-image img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   CLOUD DESCRIPTION
+======================================== */
+
+.cloud-card-description {
+    inline-size: 85%;
+
+    padding-block: clamp(0.8rem, 2vw, 1.25rem);
+    padding-inline: clamp(0.75rem, 2vw, 1.1rem);
+
+    margin-block-start: clamp(0.4rem, 1vw, 0.75rem);
+
+    background-color: var(--dark-blue);
+    color: var(--white);
+
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+
+    border-start-end-radius: clamp(10px, 1.5vw, 15px);
+    border-end-end-radius: clamp(10px, 1.5vw, 15px);
+
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    line-height: 1.3;
+}
+
+
+.cloud-card-description p {
+    margin: 0;
+
+    color: var(--white);
+
+    font-family: var(--font-main);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* ========================================
+   CAROUSEL BUTTONS
+======================================== */
+
+.cloud-carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    inline-size: 100%;
+    gap: 1rem;
+}
+
+.cloud-carousel-controls button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-inline-size: 0;
+    flex: 1;
+
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+
+    border-radius: 7px;
+
+    font-family: var(--font-special);
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   BACK AND NEXT BUTTONS
+======================================== */
+
+.cloud-back-button,
+.cloud-next-button {
+    background-color: var(--dark-blue);
+    color: var(--white);
+}
+
+
+/* ========================================
+   HIDDEN CARDS
+======================================== */
+
+.cloud-guide-page [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 600px) {
+
+    .cloud-carousel {
+        max-inline-size: 38rem;
+    }
+
+    .cloud-guide-card {
+        padding-block: 2.5rem;
+        padding-inline: 2.5rem;
+    }
+
+        .cloud-card-name,
+        .cloud-card-image,
+        .cloud-card-description {
+            inline-size: 82%;
+        }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .cloud-guide-page {
+        padding-block: 4rem 5rem;
+    }
+
+    .cloud-carousel {
+        max-inline-size: 44rem;
+    }
+
+    .cloud-guide-card {
+        padding-block: 3rem;
+        padding-inline: 3rem;
+    }
+
+    .cloud-card-name,
+.cloud-card-image,
+.cloud-card-description {
+    inline-size: 80%;
+}
+    .cloud-card-name h1 {
+        font-size: 1.5rem;
+    }
+
+    .cloud-card-description p {
+        font-size: 1.15rem;
+    }
 }
