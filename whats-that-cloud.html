@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PUT A TITLE IN HERE -->
+    <title>What's That Cloud?</title>
+<meta name="description" content="Take a picture of the sky and discover what clouds you can see.">
+    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
+    
+    <!-- LINK TO YOUR STYLES -->
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
+    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
+    <script src="scripts/whats-that-cloud.js" defer></script>
+  </head>
+  <body>
+    <!-- YOUR HTML GOES HERE -->
+
+    <!-- ========================================
+         SHARED NAVIGATION
+    ======================================== -->
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+
+        <a href="index.html" class="nav-item">
+            <img src="images/nav_icon_home.svg" alt="" class="nav-icon">
+            <span class="nav-label">Home</span>
+        </a>
+
+        <a href="make-cloud.html" class="nav-item">
+            <img src="images/nav_icon_make_a_cloud.svg" alt="" class="nav-icon">
+            <span class="nav-label">Make a Cloud</span>
+        </a>
+
+        <a
+            href="whats-that-cloud.html"
+            class="nav-item"
+            aria-current="page"
+        >
+            <img src="images/nav_icon_whats_that_cloud.svg" alt="" class="nav-icon">
+            <span class="nav-label">What's That Cloud?</span>
+        </a>
+
+        <a href="cloud-guide.html" class="nav-item">
+            <img src="images/nav_icon_cloud_guide.svg" alt="" class="nav-icon">
+            <span class="nav-label">Cloud Guide</span>
+        </a>
+
+    </nav>
+
+
+    <main class="whats-that-cloud-page">
+
+    <!-- Accessibility Status Message -->
+    <p id="cloud-status" role="status" aria-live="polite"></p>
+
+        <!-- ========================================
+             SCREEN 1: CAMERA PAGE
+        ======================================== -->
+
+        <section
+            class="cloud-camera-page"
+            id="cloud-camera-page"
+        >
+
+            <!-- Intro -->
+
+            <header class="whats-that-intro">
+
+                <div class="whats-that-message">
+
+                    <!-- Conversation Bubble -->
+
+                    <div class="conversation-bubble">
+
+                        <img
+                            src="images/conversation_bubble.svg"
+                            alt=""
+                            class="bubble-image"
+                        >
+
+                        <p class="inviting-text">
+                            Spot a cloud, snap a picture,
+                            and see what type of cloud
+                            it looks like!
+                        </p>
+
+                    </div>
+
+                    <!-- Dog Sticker -->
+
+                    <img
+                        src="images/stickers_dog.svg"
+                        alt=""
+                        class="dog-sticker"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- Camera Button -->
+
+            <div class="camera-action">
+
+                <label
+                    for="sky-photo-input"
+                    class="primary-button camera-button"
+                >
+
+                    <img
+                        src="images/photo_camera_icon.svg"
+                        alt=""
+                        class="camera-button-icon"
+                    >
+
+                    Take a Picture of the Sky
+
+                </label>
+
+                <input
+                    type="file"
+                    id="sky-photo-input"
+                    name="sky-photo"
+                    accept="image/*"
+                    capture="environment"
+                    hidden
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SCREEN 2: PHOTO PREVIEW PAGE
+        ======================================== -->
+
+        <section
+            class="photo-preview-page"
+            id="photo-preview-page"
+            hidden
+        >
+
+            <!-- Photo Preview -->
+
+            <div class="photo-preview-frame">
+
+                <img
+                    src=""
+                    alt="Preview of your sky photo"
+                    id="photo-preview"
+                    class="photo-preview-image"
+                >
+
+                <p class="photo-preview-placeholder">
+                    Photo Preview
+                </p>
+
+            </div>
+
+
+            <!-- Retake Button -->
+
+            <div class="photo-preview-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="retake-photo-button"
+                >
+                    Retake the Picture
+                </button>
+
+            </div>
+
+
+            <!-- Privacy Disclaimer -->
+
+            <p class="photo-privacy-message">
+                Your picture will be sent to an AI service
+                to identify the clouds. We won't save your
+                picture on this website.
+            </p>
+
+
+            <!-- Confirm Button -->
+
+            <button
+                type="button"
+                class="primary-button confirm-photo-button"
+                id="confirm-photo-button"
+            >
+                Confirm to Send
+            </button>
+
+        </section>
+
+
+        <!-- ========================================
+             SCREEN 3: CLOUD RESULT PAGE
+        ======================================== -->
+
+<section
+    class="cloud-identification-result"
+    id="cloud-result-page"
+    hidden
+>
+
+    <!-- Loading Message -->
+    <div id="cloud-loading" class="cloud-loading" hidden>
+        <p>Looking at your clouds...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="cloud-error" class="cloud-error" role="alert" hidden>
+        <p id="cloud-error-message"></p>
+        <button type="button" id="try-again-button">
+            Try Again
+        </button>
+    </div>
+
+    <!-- Identified Photo -->
+    <div class="identified-photo-frame">
+        <img
+            src=""
+            alt="Your sky photo"
+            id="result-photo"
+            class="result-photo-image"
+        >
+    </div>
+
+            <!-- AI Cloud Result -->
+
+            <div class="cloud-result-description">
+
+            <h1 id="result-cloud-name"></h1>
+
+            <p id="result-introduction" class="result-introduction">
+                Your closest cloud match
+            </p>
+
+            <div class="result-detail">
+
+                <h2>What makes it look like this?</h2>
+
+                <p id="result-explanation"></p>
+
+            </div>
+
+        </div>
+
+            <!-- AI Disclaimer -->
+
+            <p class="ai-disclaimer">
+                AI-generated result. The identification may
+                not always be accurate.
+            </p>
+
+
+            <!-- Read Cloud Guide Button -->
+
+            <a
+                href="cloud-guide.html"
+                class="primary-button read-cloud-guide-button"
+            >
+                Read Cloud Guide
+            </a>
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="take-another-picture-button"
+            >
+                Take Another Picture
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
+  </body>
+</html>
