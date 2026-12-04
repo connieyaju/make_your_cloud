@@ -5,7 +5,7 @@ DESIGN SYSTEM
 @import url('https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&display=swap');
 @font-face {
     font-family: 'Cotton';
-    src: url('../fonts/cotton.woff2') format('opentype');
+    src: url('../fonts/cotton.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -21,8 +21,6 @@ DESIGN SYSTEM
     --blue: #71B9DD;
     --red-orange: #F26C31;
 
-
-
     /* Fonts */
     --font-main: 'Grandstander', sans-serif;
     --font-special: 'Cotton', sans-serif;
@@ -37,7 +35,6 @@ DESIGN SYSTEM
     /* Navigation */
     --nav-height: clamp(5.5rem, 17vw, 7rem);
 }
-
 
 /* ========================================
 RESET & GLOBAL STYLES
@@ -74,7 +71,6 @@ a {
     text-decoration: none;
 }
 
-
 /* ========================================
 LANDING HEADER
 ======================================== */
@@ -101,7 +97,6 @@ LANDING HEADER
     font-size: clamp(1rem, 4.5vw, 3.15rem);
     line-height: 1.4;
 }
-
 
 /* ========================================
 NAVIGATION
@@ -180,7 +175,6 @@ NAVIGATION
     border-radius: 0.5rem;
 }
 
-
 /* ========================================
 INVITING SECTION
 ======================================== */
@@ -202,6 +196,7 @@ INVITING SECTION
     inline-size: 100%;
     max-inline-size: 90rem;
     margin-inline: auto;
+
     gap: clamp(1rem, 3vw, 2.5rem);
 }
 
@@ -243,20 +238,9 @@ INVITING SECTION
     margin-inline-start: 8%;
 }
 
-
 /* ========================================
 MAKE A CLOUD BUTTON
 ======================================== */
-
-.make-cloud-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    inline-size: 100%;
-    padding-block: clamp(4rem, 12vw, 7rem);
-    padding-inline: 1.25rem;
-}
 
 .make-cloud-button {
     display: flex;
@@ -297,7 +281,6 @@ MAKE A CLOUD BUTTON
     outline: 0.2rem solid var(--dark-green);
     outline-offset: 0.25rem;
 }
-
 
 /* ========================================
 FOOTER
@@ -343,7 +326,6 @@ FOOTER
 .site-footer a:hover {
     color: var(--orange);
 }
-
 
 /* ========================================
 RESPONSIVE: MOBILE
@@ -391,7 +373,6 @@ RESPONSIVE: MOBILE
         margin-inline-start: 2%;
     }
 }
-
 
 /* ========================================
 RESPONSIVE: TABLET AND UP
@@ -447,7 +428,6 @@ RESPONSIVE: TABLET AND UP
         font-size: 1rem;
     }
 }
-
 
 /* ========================================
 RESPONSIVE: DESKTOP
@@ -535,7 +515,6 @@ RESPONSIVE: DESKTOP
     }
 }
 
-
 /* ========================================
 RESPONSIVE: SMALL PHONES
 ======================================== */
@@ -588,7 +567,6 @@ RESPONSIVE: SMALL PHONES
     }
 }
 
-
 /* ========================================
 ACCESSIBILITY
 ======================================== */
@@ -601,15 +579,8 @@ ACCESSIBILITY
     }
 }
 
-
-
-
-
-
-
-
 /* ========================================
-   MAKE A CLOUD — INTRO
+   MAKE A CLOUD â€” INTRO
 ======================================== */
 
 .make-cloud-intro {
@@ -664,9 +635,8 @@ ACCESSIBILITY
     inset-block-end: 0;
 }
 
-
 /* ========================================
-   MAKE A CLOUD — MAKING SCREEN
+   MAKE A CLOUD â€” MAKING SCREEN
 ======================================== */
 
 .make-cloud-screen {
@@ -726,7 +696,6 @@ ACCESSIBILITY
 
     background-color: var(--white);
 }
-
 
 /* ========================================
    INDIVIDUAL SLIDER
@@ -794,7 +763,6 @@ ACCESSIBILITY
     block-size: 7rem;
 }
 
-
 /* ========================================
    RANGE INPUT
 ======================================== */
@@ -820,9 +788,8 @@ ACCESSIBILITY
     cursor: pointer;
 }
 
-
 /* ========================================
-   ORANGE TRACK — CHROME / SAFARI
+   ORANGE TRACK â€” CHROME / SAFARI
 ======================================== */
 
 .slider-track input[type="range"]::-webkit-slider-runnable-track {
@@ -835,9 +802,8 @@ ACCESSIBILITY
     border-radius: 1px;
 }
 
-
 /* ========================================
-   ORANGE TRACK — FIREFOX
+   ORANGE TRACK â€” FIREFOX
 ======================================== */
 
 .slider-track input[type="range"]::-moz-range-track {
@@ -850,9 +816,8 @@ ACCESSIBILITY
     border-radius: 1px;
 }
 
-
 /* ========================================
-   BLUE HANDLE — CHROME / SAFARI
+   BLUE HANDLE â€” CHROME / SAFARI
 ======================================== */
 
 .slider-track input[type="range"]::-webkit-slider-thumb {
@@ -870,9 +835,8 @@ ACCESSIBILITY
     border-radius: 50%;
 }
 
-
 /* ========================================
-   BLUE HANDLE — FIREFOX
+   BLUE HANDLE â€” FIREFOX
 ======================================== */
 
 .slider-track input[type="range"]::-moz-range-thumb {
@@ -884,7 +848,6 @@ ACCESSIBILITY
     border: 1px solid #000;
     border-radius: 50%;
 }
-
 
 /* ========================================
    TABLET
@@ -907,7 +870,6 @@ ACCESSIBILITY
         inline-size: 8rem;
     }
 }
-
 
 /* ========================================
    DESKTOP
@@ -1009,9 +971,8 @@ ACCESSIBILITY
     outline-offset: 3px;
 }
 
-
 /* ========================================
-   MAKE A CLOUD — RESULT SCREEN
+   MAKE A CLOUD â€” RESULT SCREEN
 ======================================== */
 
 .make-cloud-result {
@@ -1061,7 +1022,6 @@ ACCESSIBILITY
     text-align: center;
 }
 
-
 /* Result cloud canvas */
 
 .cloud-result-canvas {
@@ -1091,7 +1051,6 @@ ACCESSIBILITY
     object-fit: contain;
 }
 
-
 /* Cloud description */
 
 .cloud-description-card {
@@ -1103,7 +1062,7 @@ ACCESSIBILITY
     background-color: var(--white);
     color: #000;
 
-    border-radius: 50px 0 0 50px;
+    border-radius: 50px;
 
     font-family: var(--font-main);
     font-size: clamp(0.9rem, 2.5vw, 1.1rem);
@@ -1194,7 +1153,6 @@ ACCESSIBILITY
     }
 }
 
-
 /* ========================================
    DESKTOP
 ======================================== */
@@ -1223,13 +1181,24 @@ ACCESSIBILITY
     }
 
     .make-cloud-screen {
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        justify-items: center;
+        gap: 2rem;
+
+        max-inline-size: 85rem;
+        margin-inline: auto;
     }
 
     .cloud-canvas,
-    .cloud-controls,
-    .cloud-result-canvas {
-        inline-size: min(45vw, 34rem);
+    .cloud-controls {
+        inline-size: 100%;
+        max-inline-size: 38rem;
+    }
+
+    .make-cloud-actions {
+        grid-column: 1 / -1;
     }
 
     .cloud-controls {
@@ -1251,25 +1220,54 @@ ACCESSIBILITY
         block-size: 1.8rem;
     }
 
-    .make-cloud-result {
-        gap: 2rem;
-    }
+.make-cloud-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "heading heading"
+        "canvas description"
+        "actions actions";
 
-    .cloud-result-heading {
-        inline-size: min(55vw, 42rem);
-    }
+    align-items: center;
+    justify-items: center;
+    gap: 2rem;
+
+    inline-size: 100%;
+    max-inline-size: 85rem;
+    margin-inline: auto;
+    padding: 2rem 4%;
+}
+
+.cloud-result-heading {
+    grid-area: heading;
+    inline-size: min(90%, 38rem);
+    text-align: center;
+}
+
+.cloud-result-canvas {
+    grid-area: canvas;
+    inline-size: 100%;
+    max-inline-size: 38rem;
+}
+
+.cloud-description-card {
+    grid-area: description;
+    inline-size: 100%;
+    max-inline-size: 38rem;
+}
+
+.cloud-result-actions {
+    grid-area: actions;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
 
     .cloud-result-heading h2 {
         font-size: clamp(1.5rem, 2vw, 2rem);
     }
 
-    .cloud-description-card {
-        inline-size: min(50vw, 38rem);
-        padding-block: 2.5rem;
-        padding-inline: 2.5rem;
-    }
 }
-
 
 /* ========================================
    REDUCED MOTION
@@ -1291,16 +1289,8 @@ ACCESSIBILITY
     display: none !important;
 }
 
-
-
-
-
-
-
-
-
 /* ========================================
-   WHAT'S THAT CLOUD — GENERAL
+   WHAT'S THAT CLOUD â€” GENERAL
 ======================================== */
 
 .whats-that-cloud-page {
@@ -1310,9 +1300,8 @@ ACCESSIBILITY
     align-items: center;
 }
 
-
 /* ========================================
-   SCREEN 1 — CAMERA PAGE
+   SCREEN 1 â€” CAMERA PAGE
 ======================================== */
 
 .cloud-camera-page {
@@ -1326,7 +1315,6 @@ ACCESSIBILITY
     padding-block: 2rem 3rem;
     padding-inline: 4%;
 }
-
 
 /* ========================================
    CAMERA INTRO
@@ -1392,7 +1380,6 @@ ACCESSIBILITY
     inset-block-end: 0;
 }
 
-
 /* ========================================
    CAMERA BUTTON
 ======================================== */
@@ -1434,9 +1421,8 @@ ACCESSIBILITY
     filter: brightness(0) invert(1);
 }
 
-
 /* ========================================
-   SCREEN 2 — PHOTO PREVIEW
+   SCREEN 2 â€” PHOTO PREVIEW
 ======================================== */
 
 .photo-preview-page {
@@ -1452,7 +1438,6 @@ ACCESSIBILITY
     padding-block: 2rem 4rem;
     padding-inline: 4%;
 }
-
 
 /* Photo preview frame */
 
@@ -1515,7 +1500,6 @@ ACCESSIBILITY
     min-inline-size: 0;
 }
 
-
 /* Privacy disclaimer */
 
 .photo-privacy-message {
@@ -1534,18 +1518,8 @@ ACCESSIBILITY
     line-height: 1.2;
 }
 
-
-/* Confirm button */
-
-.confirm-photo-button {
-    border-radius: 0.4rem 0 0 0.4rem;
-    clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
-    padding-inline-end: 2rem;
-}
-
-
 /* ========================================
-   SCREEN 3 — RESULT PAGE
+   SCREEN 3 â€” RESULT PAGE
 ======================================== */
 
 .cloud-identification-result {
@@ -1561,7 +1535,6 @@ ACCESSIBILITY
     padding-block: 2rem 3rem;
     padding-inline: 4%;
 }
-
 
 /* Result photo frame */
 
@@ -1586,7 +1559,6 @@ ACCESSIBILITY
     object-fit: cover;
 }
 
-
 /* ========================================
    AI RESULT DESCRIPTION CARD
 ======================================== */
@@ -1605,7 +1577,6 @@ ACCESSIBILITY
     font-family: var(--font-main);
 }
 
-
 /* Cloud name */
 
 #result-cloud-name {
@@ -1616,7 +1587,6 @@ ACCESSIBILITY
     font-weight: 700;
     line-height: 1.05;
 }
-
 
 /* Introduction */
 
@@ -1629,7 +1599,6 @@ ACCESSIBILITY
     font-weight: 400;
     line-height: 1.2;
 }
-
 
 /* Explanation section */
 
@@ -1655,7 +1624,6 @@ ACCESSIBILITY
     line-height: 1.2;
 }
 
-
 /* AI disclaimer */
 
 .ai-disclaimer {
@@ -1669,13 +1637,11 @@ ACCESSIBILITY
     line-height: 1.3;
 }
 
-
 /* Read Cloud Guide button */
 
 .read-cloud-guide-button {
     margin-block-start: 0.5rem;
 }
-
 
 /* ========================================
    HIDDEN SCREENS
@@ -1684,7 +1650,6 @@ ACCESSIBILITY
 .whats-that-cloud-page [hidden] {
     display: none !important;
 }
-
 
 /* ========================================
    LOADING AND ERROR MESSAGES
@@ -1716,7 +1681,6 @@ ACCESSIBILITY
 .cloud-error button {
     margin-block-start: 0.75rem;
 }
-
 
 /* Accessibility status message */
 
@@ -1792,7 +1756,6 @@ ACCESSIBILITY
     }
 }
 
-
 /* ========================================
    DESKTOP
 ======================================== */
@@ -1854,15 +1817,8 @@ ACCESSIBILITY
     }
 }
 
-
-
-
-
-
-
-
 /* ========================================
-   CLOUD GUIDE — MAIN LAYOUT
+   CLOUD GUIDE â€” MAIN LAYOUT
 ======================================== */
 
 .cloud-guide-page {
@@ -1890,7 +1846,6 @@ ACCESSIBILITY
     gap: 2rem;
 }
 
-
 /* ========================================
    CAROUSEL STAGE
 ======================================== */
@@ -1906,9 +1861,8 @@ ACCESSIBILITY
     touch-action: pan-y;
 }
 
-
 /* ========================================
-   CLOUD CARD — DESKTOP / TABLET
+   CLOUD CARD â€” DESKTOP / TABLET
 ======================================== */
 
 .cloud-guide-card {
@@ -1945,7 +1899,6 @@ ACCESSIBILITY
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-
 /* ========================================
    ACTIVE CARD
 ======================================== */
@@ -1962,7 +1915,6 @@ ACCESSIBILITY
 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
-
 
 /* ========================================
    SIDE CARDS
@@ -2003,9 +1955,8 @@ ACCESSIBILITY
     pointer-events: none;
 }
 
-
 /* ========================================
-   FOG STICKER — TOP RIGHT
+   FOG STICKER â€” TOP RIGHT
 ======================================== */
 
 .cloud-guide-card::before {
@@ -2027,7 +1978,6 @@ ACCESSIBILITY
 
     pointer-events: none;
 }
-
 
 /* ========================================
    CLOUD NAME
@@ -2063,9 +2013,8 @@ ACCESSIBILITY
     line-height: 1.2;
 }
 
-
 /* ========================================
-   CLOUD IMAGE — LEFT
+   CLOUD IMAGE â€” LEFT
 ======================================== */
 
 .cloud-card-image {
@@ -2093,9 +2042,8 @@ ACCESSIBILITY
     object-fit: cover;
 }
 
-
 /* ========================================
-   CLOUD DESCRIPTION — RIGHT
+   CLOUD DESCRIPTION â€” RIGHT
 ======================================== */
 
 .cloud-card-description {
@@ -2136,7 +2084,6 @@ ACCESSIBILITY
     font-weight: 700;
     line-height: 1.3;
 }
-
 
 /* ========================================
    CAROUSEL INDICATORS
@@ -2180,7 +2127,6 @@ ACCESSIBILITY
     transform: scale(1.3);
 }
 
-
 /* ========================================
    HIDDEN CARDS
 ======================================== */
@@ -2188,7 +2134,6 @@ ACCESSIBILITY
 .cloud-guide-page [hidden] {
     display: none !important;
 }
-
 
 /* ========================================
    TABLET
@@ -2226,9 +2171,8 @@ ACCESSIBILITY
 
 }
 
-
 /* ========================================
-   MOBILE — PORTRAIT CARD
+   MOBILE â€” PORTRAIT CARD
 ======================================== */
 
 @media (max-width: 599px) {
@@ -2254,8 +2198,7 @@ ACCESSIBILITY
         border-radius: 25px;
     }
 
-
-    /* NAME — TOP */
+    /* NAME â€” TOP */
 
     .cloud-card-name {
         inset-block-start: 8%;
@@ -2273,8 +2216,7 @@ ACCESSIBILITY
         font-size: clamp(0.9rem, 4vw, 1.3rem);
     }
 
-
-    /* IMAGE — LARGE AND CENTERED */
+    /* IMAGE â€” LARGE AND CENTERED */
 
     .cloud-card-image {
         inset-block-start: 25%;
@@ -2287,8 +2229,7 @@ ACCESSIBILITY
         border-radius: 20px;
     }
 
-
-    /* DESCRIPTION — OVERLAPS IMAGE */
+    /* DESCRIPTION â€” OVERLAPS IMAGE */
 
     .cloud-card-description {
         inset-block-start: 61%;
@@ -2307,7 +2248,6 @@ ACCESSIBILITY
         line-height: 1.25;
     }
 
-
     /* STICKERS */
 
     .cloud-guide-card::before {
@@ -2324,7 +2264,6 @@ ACCESSIBILITY
         inline-size: 28%;
     }
 
-
     /* SIDE CARDS */
 
     .cloud-guide-card[data-position="left"] {
@@ -2334,7 +2273,6 @@ ACCESSIBILITY
     .cloud-guide-card[data-position="right"] {
         transform: translate(-8%, -50%) scale(0.75);
     }
-
 
     /* INDICATORS */
 
@@ -2348,7 +2286,6 @@ ACCESSIBILITY
     }
 
 }
-
 
 /* ========================================
    REDUCED MOTION
