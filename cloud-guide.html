@@ -54,23 +54,25 @@
     </nav>
 
 
-    <!-- ========================================
-         MAIN: CLOUD GUIDE
-    ======================================== -->
+<!-- ========================================
+     MAIN: CLOUD GUIDE
+======================================== -->
 
-    <main class="cloud-guide-page">
+<main class="cloud-guide-page">
+
+    <section
+        class="cloud-carousel"
+        id="cloud-carousel"
+        aria-label="Cloud guide carousel"
+    >
 
         <!-- ========================================
-             CLOUD CAROUSEL
+             CAROUSEL STAGE
         ======================================== -->
 
-        <section class="cloud-carousel" 
-        id="cloud-carousel"
-        aria-label="Cloud guide">
+        <div class="cloud-carousel-stage">
 
-            <!-- ========================================
-                 CARD 1: CUMULONIMBUS
-            ======================================== -->
+            <!-- CARD 1: CUMULONIMBUS -->
 
             <article
                 class="cloud-guide-card active"
@@ -102,9 +104,7 @@
             </article>
 
 
-            <!-- ========================================
-                 CARD 2: CIRRUS
-            ======================================== -->
+            <!-- CARD 2: CIRRUS -->
 
             <article
                 class="cloud-guide-card"
@@ -139,9 +139,7 @@
             </article>
 
 
-            <!-- ========================================
-                 CARD 3: ALTOCUMULUS
-            ======================================== -->
+            <!-- CARD 3: ALTOCUMULUS -->
 
             <article
                 class="cloud-guide-card"
@@ -163,9 +161,7 @@
 
                 <div class="cloud-card-description">
                     <p>
-                        Look up and you might see a group of little white
-                        or gray puffs spread across the sky. These clouds
-                        form in the middle levels of the atmosphere,
+                        These clouds form in the middle levels of the atmosphere,
                         where cool air helps water vapor turn into tiny
                         water droplets. Winds can spread the puffs into
                         rows or wavy patterns. Sometimes, these clouds
@@ -176,9 +172,7 @@
             </article>
 
 
-            <!-- ========================================
-                 CARD 4: STRATOCUMULUS
-            ======================================== -->
+            <!-- CARD 4: STRATOCUMULUS -->
 
             <article
                 class="cloud-guide-card"
@@ -206,17 +200,14 @@
                         and cools. Instead of growing tall, they spread
                         out in layers. Winds can push the patches
                         together, making the sky look like one big,
-                        bumpy blanket. They usually bring little or no
-                        rain.
+                        bumpy blanket. They usually bring little or no rain.
                     </p>
                 </div>
 
             </article>
 
 
-            <!-- ========================================
-                 CARD 5: CUMULUS
-            ======================================== -->
+            <!-- CARD 5: CUMULUS -->
 
             <article
                 class="cloud-guide-card"
@@ -252,9 +243,7 @@
             </article>
 
 
-            <!-- ========================================
-                 CARD 6: STRATUS
-            ======================================== -->
+            <!-- CARD 6: STRATUS -->
 
             <article
                 class="cloud-guide-card"
@@ -288,36 +277,19 @@
 
             </article>
 
+        </div>
 
-            <!-- ========================================
-                 BACK AND NEXT BUTTONS
-            ======================================== -->
 
-            <div class="cloud-carousel-controls">
+        <!-- ========================================
+             CAROUSEL INDICATORS
+        ======================================== -->
 
-                <button
-                    type="button"
-                    class="secondary-button cloud-back-button"
-                    id="cloud-back-button"
-                    disabled
-                >
-                    Back
-                </button>
+        <div
+            class="cloud-carousel-indicators"
+            id="cloud-carousel-indicators"
+            aria-label="Choose a cloud"
+        ></div>
 
-                <button
-                    type="button"
-                    class="primary-button cloud-next-button"
-                    id="cloud-next-button"
-                >
-                    Next
-                </button>
+    </section>
 
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
-  </body>
-</html>
+</main>

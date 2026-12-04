@@ -1,67 +1,261 @@
 
 // ========================================
-// CLOUD GUIDE CAROUSEL
+// CLOUD GUIDE — STACKED CAROUSEL
 // ========================================
 
-// Select elements
 const cloudCarousel = document.querySelector("#cloud-carousel");
-const cloudCards = document.querySelectorAll(".cloud-guide-card");
+const carouselStage = document.querySelector(".cloud-carousel-stage");
 
-const backButton = document.querySelector("#cloud-back-button");
-const nextButton = document.querySelector("#cloud-next-button");
+const cloudCards = Array.from(
+    document.querySelectorAll(".cloud-guide-card")
+);
 
-// Track the current card
+const indicators = document.querySelector(
+    "#cloud-carousel-indicators"
+);
+
 let currentCardIndex = 0;
 
 
 // ========================================
-// DISPLAY CLOUD CARD
+// CREATE INDICATOR DOTS
+// ========================================
+
+indicators.innerHTML = "";
+
+cloudCards.forEach((card, index) => {
+
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+
+    dot.setAttribute(
+        "aria-label",
+        `Show ${card.querySelector("h1").textContent}`
+    );
+
+    dot.addEventListener("click", () => {
+        showCloudCard(index);
+    });
+
+    indicators.appendChild(dot);
+
+});
+
+const indicatorDots = Array.from(
+    indicators.querySelectorAll("button")
+);
+
+
+// ========================================
+// DISPLAY CAROUSEL
 // ========================================
 
 function showCloudCard(index) {
 
-    // Show the selected card and hide the others
+    // Loop through cards
+    currentCardIndex =
+        (index + cloudCards.length) % cloudCards.length;
+
+
     cloudCards.forEach((card, i) => {
 
-        const isActive = i === index;
+        // IMPORTANT:
+        // Reset all inline styles from the previous display
+        card.style.visibility = "";
+        card.style.opacity = "";
+        card.style.zIndex = "";
+        card.style.transform = "";
 
-        card.hidden = !isActive;
-        card.classList.toggle("active", isActive);
+        card.hidden = false;
+
+        card.classList.remove("active");
+
+        card.removeAttribute("aria-current");
+
+
+        // Calculate position relative to active card
+        const distance =
+            (i - currentCardIndex + cloudCards.length)
+            % cloudCards.length;
+
+
+        // ========================================
+        // CENTER CARD
+        // ========================================
+
+        if (distance === 0) {
+
+            card.dataset.position = "center";
+
+            card.classList.add("active");
+
+            card.style.zIndex = "10";
+
+            card.style.transform =
+                "translate(-50%, -50%) scale(1)";
+
+            card.setAttribute("aria-current", "true");
+
+        }
+
+
+        // ========================================
+        // RIGHT CARD
+        // ========================================
+
+        else if (distance === 1) {
+
+            card.dataset.position = "right";
+
+            card.style.zIndex = "5";
+
+        }
+
+
+        // ========================================
+        // LEFT CARD
+        // ========================================
+
+        else if (distance === cloudCards.length - 1) {
+
+            card.dataset.position = "left";
+
+            card.style.zIndex = "5";
+
+        }
+
+
+        // ========================================
+        // HIDDEN CARDS
+        // ========================================
+
+        else {
+
+            card.dataset.position = "hidden";
+
+            card.style.visibility = "hidden";
+
+            card.style.opacity = "0";
+
+            card.style.zIndex = "0";
+
+        }
 
     });
 
-    // Update button states
-    backButton.disabled = index === 0;
-    nextButton.disabled = index === cloudCards.length - 1;
 
-    // Update current index
-    currentCardIndex = index;
+    // ========================================
+    // UPDATE INDICATORS
+    // ========================================
+
+    indicatorDots.forEach((dot, i) => {
+
+        const isActive = i === currentCardIndex;
+
+        dot.classList.toggle("active", isActive);
+
+        dot.setAttribute(
+            "aria-current",
+            isActive ? "true" : "false"
+        );
+
+    });
 
 }
 
 
 // ========================================
-// NEXT BUTTON
+// CLICK CARDS TO CHANGE
 // ========================================
 
-nextButton.addEventListener("click", () => {
+cloudCards.forEach((card, index) => {
 
-    if (currentCardIndex < cloudCards.length - 1) {
+    card.addEventListener("click", () => {
 
-        showCloudCard(currentCardIndex + 1);
+        if (index !== currentCardIndex) {
 
-    }
+            showCloudCard(index);
+
+        }
+
+    });
 
 });
 
 
 // ========================================
-// BACK BUTTON
+// SWIPE TO CHANGE
 // ========================================
 
-backButton.addEventListener("click", () => {
+let startX = 0;
+let startY = 0;
+let isSwiping = false;
 
-    if (currentCardIndex > 0) {
+carouselStage.addEventListener("pointerdown", (event) => {
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    isSwiping = true;
+
+});
+
+carouselStage.addEventListener("pointerup", (event) => {
+
+    if (!isSwiping) return;
+
+    isSwiping = false;
+
+    const differenceX = event.clientX - startX;
+    const differenceY = event.clientY - startY;
+
+    // Ignore vertical movement
+    if (Math.abs(differenceY) > Math.abs(differenceX)) {
+        return;
+    }
+
+    // Ignore small movements
+    if (Math.abs(differenceX) < 50) {
+        return;
+    }
+
+    // Swipe left
+    if (differenceX < 0) {
+
+        showCloudCard(currentCardIndex + 1);
+
+    }
+
+    // Swipe right
+    else {
+
+        showCloudCard(currentCardIndex - 1);
+
+    }
+
+});
+
+carouselStage.addEventListener("pointercancel", () => {
+
+    isSwiping = false;
+
+});
+
+
+// ========================================
+// KEYBOARD NAVIGATION
+// ========================================
+
+cloudCarousel.addEventListener("keydown", (event) => {
+
+    if (event.key === "ArrowRight") {
+
+        showCloudCard(currentCardIndex + 1);
+
+    }
+
+    if (event.key === "ArrowLeft") {
 
         showCloudCard(currentCardIndex - 1);
 
@@ -71,13 +265,13 @@ backButton.addEventListener("click", () => {
 
 
 // ========================================
-// INITIALIZE CAROUSEL
+// INITIALIZE
 // ========================================
 
-// Find the initially active card
-const initialCardIndex = Array.from(cloudCards).findIndex(card =>
+const initialCardIndex = cloudCards.findIndex(card =>
     card.classList.contains("active")
 );
 
-// Start with the active card, or the first card if none is marked active
-showCloudCard(initialCardIndex >= 0 ? initialCardIndex : 0);
+showCloudCard(
+    initialCardIndex >= 0 ? initialCardIndex : 0
+);
