@@ -928,11 +928,10 @@ ACCESSIBILITY
     justify-content: center;
     align-items: center;
 
-    min-inline-size: 7rem;
-    min-block-size: 2.5rem;
+    inline-size: 10rem;
+    block-size: 3.5rem;
 
-    padding-block: 0.65rem;
-    padding-inline: 1.25rem;
+    padding: 0;
 
     border: none;
     border-radius: 2rem;
@@ -941,7 +940,7 @@ ACCESSIBILITY
     color: var(--white);
 
     font-family: var(--font-special);
-    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    font-size: 0.9rem;
     text-align: center;
     text-transform: uppercase;
 
@@ -1131,11 +1130,6 @@ ACCESSIBILITY
         gap: 1rem;
     }
 
-    .primary-button,
-    .secondary-button {
-        min-inline-size: 8rem;
-        min-block-size: 3rem;
-    }
 
     .make-cloud-result {
         gap: 1.5rem;
@@ -1787,6 +1781,10 @@ ACCESSIBILITY
         margin-block-start: 5rem;
     }
 
+     .camera-button {
+        display: none;
+    }
+
     .photo-preview-frame {
         inline-size: min(35vw, 28rem);
     }
@@ -1818,7 +1816,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   CLOUD GUIDE â€” MAIN LAYOUT
+   CLOUD GUIDE ” MAIN LAYOUT
 ======================================== */
 
 .cloud-guide-page {
@@ -1862,7 +1860,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   CLOUD CARD â€” DESKTOP / TABLET
+   CLOUD CARD ” DESKTOP / TABLET
 ======================================== */
 
 .cloud-guide-card {

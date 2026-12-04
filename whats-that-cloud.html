@@ -104,35 +104,50 @@
             </header>
 
 
-            <!-- Camera Button -->
+          <!-- Camera and Photo Library Actions -->
 
-            <div class="camera-action">
+<div class="camera-action">
 
-                <label
-                    for="sky-photo-input"
-                    class="primary-button camera-button"
-                >
+    <!-- Take a Picture -->
 
-                    <img
-                        src="images/photo_camera_icon.svg"
-                        alt=""
-                        class="camera-button-icon"
-                    >
+    <label
+        for="camera-input"
+        class="primary-button camera-button"
+    >
 
-                    Take a Picture of the Sky
 
-                </label>
+        Take a Picture of the Sky
 
-                <input
-                    type="file"
-                    id="sky-photo-input"
-                    name="sky-photo"
-                    accept="image/*"
-                    capture="environment"
-                    hidden
-                >
+    </label>
 
-            </div>
+    <input
+        type="file"
+        id="camera-input"
+        accept="image/*"
+        capture="environment"
+        hidden
+    >
+
+
+    <!-- Choose an Existing Photo -->
+
+    <label
+        for="photo-library-input"
+        class="secondary-button"
+    >
+
+        Choose a Picture of the Sky
+
+    </label>
+
+    <input
+        type="file"
+        id="photo-library-input"
+        accept="image/*"
+        hidden
+    >
+
+</div>
 
         </section>
 
@@ -199,6 +214,7 @@
                 </button>
 
             </div>
+        </section>
 
             
 

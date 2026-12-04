@@ -20,7 +20,8 @@ const previewPage = document.getElementById("photo-preview-page");
 const resultPage = document.getElementById("cloud-result-page");
 
 // Photo input and images
-const photoInput = document.getElementById("sky-photo-input");
+const cameraInput = document.getElementById("camera-input");
+const photoLibraryInput = document.getElementById("photo-library-input");
 const previewImage = document.getElementById("photo-preview");
 const resultImage = document.getElementById("result-photo");
 const previewPlaceholder = document.querySelector(".photo-preview-placeholder");
@@ -70,26 +71,25 @@ function showPage(pageToShow) {
     resultPage.hidden = pageToShow !== resultPage;
 }
 
-
 /* ========================================
    4. SELECT A PHOTO
 ======================================== */
 
-photoInput.addEventListener("change", () => {
-    const file = photoInput.files[0];
+function handlePhotoSelection(input) {
+    const file = input.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
         statusMessage.textContent = "Please choose an image file.";
-        photoInput.value = "";
+        input.value = "";
         return;
     }
 
     if (file.size > MAX_IMAGE_SIZE) {
         statusMessage.textContent =
             "This photo is too large. Please choose one under 10 MB.";
-        photoInput.value = "";
+        input.value = "";
         return;
     }
 
@@ -110,8 +110,15 @@ photoInput.addEventListener("change", () => {
     statusMessage.textContent = "Photo selected.";
 
     showPage(previewPage);
+}
+
+cameraInput.addEventListener("change", () => {
+    handlePhotoSelection(cameraInput);
 });
 
+photoLibraryInput.addEventListener("change", () => {
+    handlePhotoSelection(photoLibraryInput);
+});
 
 /* ========================================
    5. RETAKE PHOTO
@@ -132,7 +139,8 @@ function clearSelectedPhoto() {
         previewPlaceholder.hidden = false;
     }
 
-    photoInput.value = "";
+    cameraInput.value = "";
+    photoLibraryInput.value = "";
     statusMessage.textContent = "";
 }
 
