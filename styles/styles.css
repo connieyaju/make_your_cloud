@@ -3,7 +3,13 @@ DESIGN SYSTEM
 ======================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&display=swap');
-
+@font-face {
+    font-family: 'Cotton';
+    src: url('../fonts/cotton.woff2') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 :root {
     /* Colors */
     --white: #FFFFFF;
