@@ -238,39 +238,6 @@ INVITING SECTION
     margin-inline-start: 8%;
 }
 
-/* ========================================
-MAKE A CLOUD BUTTON
-======================================== */
-
-.make-cloud-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    inline-size: 62%;
-    max-inline-size: 19rem;
-    min-block-size: clamp(4.5rem, 19vw, 6rem);
-
-    border-radius: 1.5rem;
-    background-color: var(--dark-blue);
-    color: var(--white);
-
-    font-family: var(--font-special);
-    font-size: clamp(1.25rem, 5vw, 2rem);
-    text-align: center;
-
-    transition:
-        background-color 0.25s ease,
-        transform 0.25s ease;
-}
-
-/* Hover */
-@media (hover: hover) and (pointer: fine) {
-    .make-cloud-button:hover {
-        background-color: var(--dark-orange);
-        transform: translateY(-0.5rem);
-    }
-}
 
 /* Click and keyboard feedback */
 .make-cloud-button:active {
@@ -407,12 +374,6 @@ RESPONSIVE: TABLET AND UP
         font-size: clamp(1.25rem, 3vw, 1.75rem);
     }
 
-    .make-cloud-button {
-        inline-size: 55%;
-        min-block-size: 6.25rem;
-        font-size: 2rem;
-    }
-
     .site-footer {
         padding-block: 2rem;
         padding-inline: 8%;
@@ -499,14 +460,6 @@ RESPONSIVE: DESKTOP
         margin-inline-start: 5%;
     }
 
-    /* Make a cloud button */
-    .make-cloud-button {
-        inline-size: 55%;
-        max-inline-size: 21rem;
-        min-block-size: 6.5rem;
-        font-size: 2.25rem;
-    }
-
     /* Footer */
     .site-footer {
         padding-block: 2.25rem;
@@ -544,13 +497,6 @@ RESPONSIVE: SMALL PHONES
 
     .dinosaur-sticker {
         inline-size: 38%;
-    }
-
-    .make-cloud-button {
-        inline-size: 70%;
-        min-block-size: 4.5rem;
-        border-radius: 1.25rem;
-        font-size: 1.375rem;
     }
 
     .site-footer {
@@ -912,29 +858,31 @@ ACCESSIBILITY
 .make-cloud-actions,
 .cloud-result-actions {
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
 
-    gap: 0.75rem;
+    gap: 1rem;
     inline-size: 100%;
 
     padding-block: 0.25rem;
 }
 
+.make-cloud-button,
 .primary-button,
 .secondary-button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
 
-    inline-size: 10rem;
-    block-size: 3.5rem;
+    block-size: 56px;
+    inline-size: fit-content;
 
-    padding: 0;
+    padding-inline: 28px;
 
     border: none;
-    border-radius: 2rem;
+    border-radius: 23px;
 
     background-color: var(--dark-blue);
     color: var(--white);
@@ -943,6 +891,7 @@ ACCESSIBILITY
     font-size: 0.9rem;
     text-align: center;
     text-transform: uppercase;
+    white-space: nowrap;
 
     cursor: pointer;
 
@@ -951,7 +900,9 @@ ACCESSIBILITY
         transform 0.25s ease;
 }
 
+/* HOVER */
 @media (hover: hover) and (pointer: fine) {
+    .make-cloud-button:hover,
     .primary-button:hover,
     .secondary-button:hover {
         background-color: var(--dark-orange);
@@ -959,11 +910,15 @@ ACCESSIBILITY
     }
 }
 
+/* CLICK */
+.make-cloud-button:active,
 .primary-button:active,
 .secondary-button:active {
     transform: scale(0.97);
 }
 
+/* KEYBOARD FOCUS */
+.make-cloud-button:focus-visible,
 .primary-button:focus-visible,
 .secondary-button:focus-visible {
     outline: 2px solid var(--orange);
@@ -971,7 +926,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   MAKE A CLOUD â€” RESULT SCREEN
+   MAKE A CLOUD ” RESULT SCREEN
 ======================================== */
 
 .make-cloud-result {
