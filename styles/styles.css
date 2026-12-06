@@ -54,8 +54,7 @@ body {
     min-block-size: 100vh;
     padding-block-end: var(--nav-height);
 
-    background-image: url("../images/mint_sprinkle_bg.svg");
-    background-repeat: repeat;
+    background-color: #CDF0EA;
 
     color: #000;
     font-family: var(--font-main);
@@ -1770,6 +1769,10 @@ ACCESSIBILITY
     }
 }
 
+
+
+
+
 /* ========================================
    CLOUD GUIDE ” MAIN LAYOUT
 ======================================== */
@@ -1908,28 +1911,44 @@ ACCESSIBILITY
     pointer-events: none;
 }
 
-/* ========================================
-   FOG STICKER â€” TOP RIGHT
-======================================== */
-
+/* Sticker base style */
 .cloud-guide-card::before {
     content: "";
-
     position: absolute;
-    z-index: 5;
-
-    inset-block-start: 3%;
-    inset-inline-end: 3%;
-
-    inline-size: 13%;
-    aspect-ratio: 1 / 1;
-
-    background-image: url("../images/stickers_fog.svg");
+    top: 3%;
+    right: 3%;
+    width: 13%;
+    aspect-ratio: 1;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-
+    z-index: 2;
     pointer-events: none;
+}
+
+/* Different sticker for each card */
+.cloud-guide-card:nth-child(1)::before {
+    background-image: url("../images/stickers_fog.svg");
+}
+
+.cloud-guide-card:nth-child(2)::before {
+    background-image: url("../images/stickers_wolf.svg");
+}
+
+.cloud-guide-card:nth-child(3)::before {
+    background-image: url("../images/stickers_snail.svg");
+}
+
+.cloud-guide-card:nth-child(4)::before {
+    background-image: url("../images/stickers_ladybug.svg");
+}
+
+.cloud-guide-card:nth-child(5)::before {
+    background-image: url("../images/stickers_caterpillar.svg");
+}
+
+.cloud-guide-card:nth-child(6)::before {
+    background-image: url("../images/stickers_hedgehog.svg");
 }
 
 /* ========================================
@@ -1967,7 +1986,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   CLOUD IMAGE â€” LEFT
+   CLOUD IMAGE  LEFT
 ======================================== */
 
 .cloud-card-image {
