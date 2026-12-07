@@ -361,12 +361,6 @@ NAVIGATION
     display: none;
 }
 
-/* Button follows bubble */
-
-.home-main .make-cloud-button {
-    align-self: center;
-    margin-block-start: 0.5rem;
-}
 
 /* ========================================
    HOME PAGE — SMALL PHONES
@@ -576,10 +570,6 @@ NAVIGATION
 
         object-fit: contain;
         z-index: 2;
-    }
-
-    .home-main .make-cloud-button {
-        margin-block-start: 0.5rem;
     }
 }
 
@@ -935,7 +925,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   MAKE A CLOUD â€” MAKING SCREEN
+   MAKE A CLOUD MAKING SCREEN
 ======================================== */
 
 .make-cloud-screen {
@@ -1088,7 +1078,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   ORANGE TRACK â€” CHROME / SAFARI
+   ORANGE TRACK CHROME / SAFARI
 ======================================== */
 
 .slider-track input[type="range"]::-webkit-slider-runnable-track {
@@ -1102,7 +1092,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   ORANGE TRACK â€” FIREFOX
+   ORANGE TRACK FIREFOX
 ======================================== */
 
 .slider-track input[type="range"]::-moz-range-track {
@@ -1116,7 +1106,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   BLUE HANDLE â€” CHROME / SAFARI
+   BLUE HANDLE CHROME / SAFARI
 ======================================== */
 
 .slider-track input[type="range"]::-webkit-slider-thumb {
@@ -1135,7 +1125,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   BLUE HANDLE â€” FIREFOX
+   BLUE HANDLE FIREFOX
 ======================================== */
 
 .slider-track input[type="range"]::-moz-range-thumb {
@@ -1216,13 +1206,12 @@ RESPONSIVE: SMALL PHONES
     align-items: center;
     flex-wrap: wrap;
 
-    gap: 1rem;
+    gap: 0.5rem;
     inline-size: 100%;
 
     padding-block: 0.25rem;
 }
 
-.make-cloud-button,
 .primary-button,
 .secondary-button {
     display: inline-flex;
@@ -1264,22 +1253,22 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* CLICK */
-.make-cloud-button:active,
 .primary-button:active,
 .secondary-button:active {
     transform: scale(0.97);
 }
 
 /* KEYBOARD FOCUS */
-.make-cloud-button:focus-visible,
 .primary-button:focus-visible,
 .secondary-button:focus-visible {
     outline: 2px solid var(--orange);
     outline-offset: 3px;
 }
 
+
+
 /* ========================================
-   MAKE A CLOUD ” RESULT SCREEN
+   MAKE A CLOUD RESULT SCREEN
 ======================================== */
 
 .make-cloud-result {
@@ -1419,10 +1408,6 @@ RESPONSIVE: SMALL PHONES
         padding-inline: 1.5rem;
     }
 
-    .slider-control input[type="range"] {
-        block-size: 8rem;
-    }
-
     .slider-control input[type="range"]::-webkit-slider-thumb {
         inline-size: 1.7rem;
         block-size: 1.7rem;
@@ -1435,7 +1420,7 @@ RESPONSIVE: SMALL PHONES
 
     .make-cloud-actions,
     .cloud-result-actions {
-        gap: 1rem;
+        gap: 0.5rem;
     }
 
     .make-cloud-result {
@@ -1561,7 +1546,7 @@ RESPONSIVE: SMALL PHONES
     grid-area: actions;
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 0.5rem;
 }
 
     .cloud-result-heading h2 {
@@ -1579,7 +1564,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   WHAT'S THAT CLOUD â€” GENERAL
+   WHAT'S THAT CLOUD GENERAL
 ======================================== */
 
 .whats-that-cloud-page {
@@ -1590,7 +1575,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   SCREEN 1 â€” CAMERA PAGE
+   SCREEN 1 CAMERA PAGE
 ======================================== */
 
 .cloud-camera-page {
@@ -1669,49 +1654,22 @@ RESPONSIVE: SMALL PHONES
     inset-block-end: 0;
 }
 
-/* ========================================
-   CAMERA BUTTON
-======================================== */
-
 .camera-action {
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
+
+    gap: 0.5rem;
 
     inline-size: 100%;
     margin-block-start: clamp(2rem, 8vw, 5rem);
 }
 
-.camera-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
 
-    gap: 0.65rem;
-
-    inline-size: fit-content;
-    min-inline-size: 0;
-
-    padding-inline: 1.25rem;
-    white-space: nowrap;
-}
-
-/* Camera icon */
-
-.camera-button-icon {
-    display: block;
-
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-
-    object-fit: contain;
-
-    /* Make the icon white */
-    filter: brightness(0) invert(1);
-}
 
 /* ========================================
-   SCREEN 2 â€” PHOTO PREVIEW
+   SCREEN 2 PHOTO PREVIEW
 ======================================== */
 
 .photo-preview-page {
@@ -1782,7 +1740,7 @@ RESPONSIVE: SMALL PHONES
     flex-wrap: wrap;
 
     inline-size: 100%;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .photo-preview-actions .secondary-button {
@@ -1846,6 +1804,33 @@ RESPONSIVE: SMALL PHONES
     block-size: 100%;
 
     object-fit: cover;
+}
+
+/* ========================================
+   CLOUD IDENTIFICATION RESULT BUTTONS
+======================================== */
+
+.cloud-identification-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    inline-size: 100%;
+    margin-block-start: 0.5rem;
+}
+
+/* MOBILE */
+@media (max-width: 599px) {
+    .make-cloud-actions,
+    .cloud-result-actions,
+    .photo-preview-actions,
+    .cloud-identification-actions,
+    .camera-action {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
 }
 
 /* ========================================
@@ -1926,11 +1911,6 @@ RESPONSIVE: SMALL PHONES
     line-height: 1.3;
 }
 
-/* Read Cloud Guide button */
-
-.read-cloud-guide-button {
-    margin-block-start: 0.5rem;
-}
 
 /* ========================================
    LOADING AND ERROR MESSAGES
@@ -2457,10 +2437,6 @@ RESPONSIVE: SMALL PHONES
         inline-size: 12%;
     }
 
-    .cloud-guide-card::after {
-        inline-size: 16%;
-    }
-
 }
 
 /* ========================================
@@ -2470,7 +2446,6 @@ RESPONSIVE: SMALL PHONES
 @media (max-width: 599px) {
 
     .cloud-guide-page {
-        padding-block: 2rem;
         padding-inline: 2%;
     }
 
@@ -2549,12 +2524,6 @@ RESPONSIVE: SMALL PHONES
         inline-size: 20%;
     }
 
-    .cloud-guide-card::after {
-        inset-block-end: 3%;
-        inset-inline-start: 3%;
-
-        inline-size: 28%;
-    }
 
     /* SIDE CARDS */
 
@@ -2592,7 +2561,6 @@ RESPONSIVE: SMALL PHONES
 
     .nav-item,
     .nav-icon,
-    .make-cloud-button,
     .primary-button,
     .secondary-button,
     .cloud-guide-card,
