@@ -2112,9 +2112,8 @@ RESPONSIVE: SMALL PHONES
     align-items: center;
 
     inline-size: 100%;
-    min-block-size: 100vh;
+    min-block-size: 90vh;
 
-    padding-block: 0rem 3rem;
     padding-inline: 4%;
 
     overflow: hidden;
@@ -2344,7 +2343,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   CLOUD DESCRIPTION â€” RIGHT
+   CLOUD DESCRIPTION RIGHT
 ======================================== */
 
 .cloud-card-description {
