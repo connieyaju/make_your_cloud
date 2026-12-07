@@ -70,32 +70,7 @@ a {
     text-decoration: none;
 }
 
-/* ========================================
-LANDING HEADER
-======================================== */
 
-.site-header {
-    position: relative;
-    inline-size: 100%;
-    aspect-ratio: 1135 / 625;
-
-    background-image: url("../images/landing_page_visual.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.landing-heading {
-    position: absolute;
-    inset-inline-start: 3%;
-    inset-block-end: 4%;
-    inline-size: 40%;
-
-    color: var(--white);
-    font-family: var(--font-special);
-    font-size: clamp(1rem, 4.5vw, 3.15rem);
-    line-height: 1.4;
-}
 
 /* ========================================
 NAVIGATION
@@ -175,77 +150,498 @@ NAVIGATION
 }
 
 /* ========================================
-INVITING SECTION
+   HOME PAGE — HERO
 ======================================== */
 
-.inviting-section {
+.home-main {
+    inline-size: 100%;
+    overflow: clip;
+}
+
+.home-hero {
+    position: relative;
+    inline-size: 100%;
+    background-color: #CDF0EA;
+}
+
+.home-copy-desktop {
+    display: none;
+}
+
+.home-copy-mobile {
+    display: block;
+}
+
+
+/* ========================================
+   HOME PAGE — MOBILE COPY GRID
+======================================== */
+
+.home-copy-mobile {
+    inline-size: 100%;
+    padding-block: 3rem 2rem;
+    padding-inline: 6%;
+}
+
+.home-copy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    justify-items: center;
+
+    gap: 1.5rem 0.75rem;
+    inline-size: 100%;
+}
+
+.mobile-copy-item {
+    inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.mobile-dinosaur-copy {
+    grid-column: 1;
+    grid-row: 1;
+
+    color: var(--dark-green);
+    font-family: var(--font-special);
+    font-size: clamp(1.2rem, 5.5vw, 2rem);
+    line-height: 1.4;
+    text-align: start;
+}
+
+.mobile-dinosaur-sticker {
+    grid-column: 2;
+    grid-row: 1;
+
+    inline-size: 90%;
+    max-inline-size: 12rem;
+    object-fit: contain;
+}
+
+.mobile-sword-sticker {
+    grid-column: 1;
+    grid-row: 2;
+
+    inline-size: 90%;
+    max-inline-size: 12rem;
+    object-fit: contain;
+}
+
+.mobile-sword-copy {
+    grid-column: 2;
+    grid-row: 2;
+
+    color: var(--dark-green);
+    font-family: var(--font-special);
+    font-size: clamp(1.2rem, 5.5vw, 2rem);
+    line-height: 1.4;
+    text-align: end;
+}
+/* ========================================
+   HOME PAGE — MOBILE FLOATING ANIMATION
+======================================== */
+
+.home-copy-mobile.is-floating .mobile-dinosaur-copy {
+    animation: dinosaur-copy-float 1.5s ease-in-out infinite;
+}
+
+.home-copy-mobile.is-floating .mobile-dinosaur-sticker {
+    animation: dinosaur-sticker-float 1.5s ease-in-out infinite;
+}
+
+.home-copy-mobile.is-floating .mobile-sword-sticker {
+    animation: sword-sticker-float 1.5s ease-in-out infinite;
+}
+
+.home-copy-mobile.is-floating .mobile-sword-copy {
+    animation: sword-copy-float 1.5s ease-in-out infinite;
+}
+
+@keyframes dinosaur-copy-float {
+    0%, 100% {
+        transform: translateY(20px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes dinosaur-sticker-float {
+    0%, 100% {
+        transform: translateY(-20px);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+@keyframes sword-sticker-float {
+    0%, 100% {
+        transform: translateY(-20px);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+@keyframes sword-copy-float {
+    0%, 100% {
+        transform: translateY(20px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+/* ========================================
+   HOME PAGE — INVITING SECTION
+======================================== */
+
+.home-main .inviting-section {
     display: flex;
     justify-content: center;
 
     inline-size: 100%;
-    padding-block: clamp(3rem, 8vw, 8rem);
-    padding-inline: 4%;
+    padding-block: 0.1rem 3rem;
+    padding-inline: 5%;
 }
 
-.inviting-illustration {
+.home-main .inviting-illustration {
     display: flex;
     flex-direction: column;
     align-items: center;
 
     inline-size: 100%;
-    max-inline-size: 90rem;
-    margin-inline: auto;
-
-    gap: clamp(1rem, 3vw, 2.5rem);
+    max-inline-size: 45rem;
+    gap: 1.5rem;
 }
 
-.conversation-bubble {
+.conversation-stage {
     position: relative;
-    align-self: center;
 
-    inline-size: clamp(60rem, 195vw, 165rem);
-    max-inline-size: 100%;
+    inline-size: 100%;
+    max-inline-size: 42rem;
 }
 
-.bubble-image {
+.home-main .conversation-bubble {
+    position: relative;
+
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: auto;
+}
+
+.home-main .bubble-image {
     display: block;
+
     inline-size: 100%;
     block-size: auto;
 }
 
-.inviting-text {
+.home-main .inviting-text {
     position: absolute;
+
     inset-block-start: 43%;
     inset-inline-start: 50%;
+
     inline-size: 68%;
 
     transform: translate(-50%, -50%);
 
     font-family: var(--font-main);
-    font-size: clamp(1rem, 2.2vw, 2rem);
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
     font-weight: 400;
     line-height: 1.2;
     text-align: center;
 }
 
-.dinosaur-sticker {
-    display: block;
-    align-self: flex-start;
+/* Rat hidden on mobile */
 
-    inline-size: clamp(10rem, 28vw, 23rem);
-    block-size: auto;
-    margin-inline-start: 8%;
+.conversation-sticker {
+    display: none;
+}
+
+/* Button follows bubble */
+
+.home-main .make-cloud-button {
+    align-self: center;
+    margin-block-start: 0.5rem;
 }
 
 
-/* Click and keyboard feedback */
-.make-cloud-button:active {
-    transform: translateY(0) scale(0.97);
+/* ========================================
+   HOME PAGE — SMALL PHONES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .home-copy-mobile {
+        padding-block: 2.5rem 1.5rem;
+        padding-inline: 5%;
+    }
+
+    .home-copy-grid {
+        gap: 1.25rem 0.5rem;
+    }
+
+    .mobile-dinosaur-copy,
+    .mobile-sword-copy {
+        font-size: clamp(1rem, 5.2vw, 1.2rem);
+    }
+
+    .home-main .inviting-section {
+        padding-block: 1.5rem 2.5rem;
+        padding-inline: 4%;
+    }
+
+    .home-main .inviting-text {
+        font-size: clamp(0.8rem, 3.8vw, 1rem);
+    }
 }
 
-.make-cloud-button:focus-visible {
-    outline: 0.2rem solid var(--dark-green);
-    outline-offset: 0.25rem;
+
+/* ========================================
+   HOME PAGE — TABLET & DESKTOP
+======================================== */
+
+@media (min-width: 600px) {
+
+    /* Hide mobile grid */
+
+    .home-copy-mobile {
+        display: none;
+    }
+
+    /* Scroll animation section */
+
+    .home-hero {
+        min-block-size: 200vh;
+    }
+
+    .home-copy-desktop {
+        position: sticky;
+        inset-block-start: 0;
+
+        display: flex;
+        align-items: center;
+
+        inline-size: 100%;
+        block-size: 100vh;
+
+        overflow: hidden;
+    }
+
+    /* Continuous horizontal chain */
+
+    .home-copy-track {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+
+        inline-size: max-content;
+        max-inline-size: none;
+
+        gap: clamp(1.5rem, 3vw, 4rem);
+        padding-inline: 8vw;
+
+        will-change: transform;
+    }
+
+    /* Copy */
+
+    .home-copy-line {
+    position: relative;
+    flex: 0 0 auto;
+
+    inline-size: max-content;
+    max-inline-size: none;
+
+    color: var(--white);
+    font-family: var(--font-special);
+    font-size: clamp(3.5rem, 6vw, 7rem);
+    line-height: 1.1;
+    white-space: nowrap;
+    }
+
+    /* Underline */
+
+    .copy-underline {
+    position: relative;
+    display: inline-block;
+
+    color: var(--white);
+    background-color: #43828F;
+
+    padding-inline: 0.08em;
+    line-height: 1.1;
+    border-radius: 1rem;
+}
+
+.copy-underline::after {
+    content: none;
+}
+
+    /* Stickers */
+
+    .home-copy-sticker {
+        display: block;
+
+        flex: 0 0 auto;
+
+        inline-size: clamp(7rem, 13vw, 13rem);
+        block-size: auto;
+
+        object-fit: contain;
+
+        transform-style: preserve-3d;
+        backface-visibility: visible;
+
+        will-change: transform;
+    }
+
+    /* Card flip */
+
+    .home-copy-sticker.is-flipping {
+    animation: sticker-card-flip 2s ease-in-out 4;
+}
+
+    @keyframes sticker-card-flip {
+        0% {
+            transform: perspective(700px) rotateY(0deg);
+        }
+
+        25% {
+            transform: perspective(700px) rotateY(90deg);
+        }
+
+        50% {
+            transform: perspective(700px) rotateY(180deg);
+        }
+
+        75% {
+            transform: perspective(700px) rotateY(270deg);
+        }
+
+        100% {
+            transform: perspective(700px) rotateY(360deg);
+        }
+    }
+
+
+    /* ========================================
+       DESKTOP INVITING SECTION
+    ======================================== */
+
+    .home-main .inviting-section {
+        padding-block: 6rem 7rem;
+        padding-inline: 5%;
+    }
+
+    .home-main .inviting-illustration {
+        max-inline-size: 55rem;
+        gap: 2rem;
+    }
+
+    .conversation-stage {
+        position: relative;
+
+        inline-size: 100%;
+        max-inline-size: 48rem;
+    }
+
+    .home-main .conversation-bubble {
+        inline-size: 85%;
+        max-inline-size: none;
+
+        margin-inline-start: auto;
+        margin-inline-end: 0;
+    }
+
+    .home-main .inviting-text {
+        font-size: clamp(1.25rem, 2vw, 1.8rem);
+    }
+
+    /* Rat at bubble bottom-left */
+
+    .conversation-sticker {
+        position: absolute;
+
+        display: block;
+
+        inset-inline-start: 0;
+        inset-block-end: 0;
+
+        inline-size: clamp(7rem, 16vw, 12rem);
+        block-size: auto;
+
+        object-fit: contain;
+        z-index: 2;
+    }
+
+    .home-main .make-cloud-button {
+        margin-block-start: 0.5rem;
+    }
+}
+
+
+/* ========================================
+   HOME PAGE — LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .home-copy-track {
+        gap: clamp(2rem, 4vw, 5rem);
+    }
+
+    .home-copy-line {
+        font-size: clamp(3rem, 4vw, 4.5rem);
+    }
+
+    .home-copy-sticker {
+        inline-size: clamp(9rem, 13vw, 15rem);
+    }
+
+    .home-main .inviting-section {
+        padding-block: 7rem 8rem;
+    }
+
+    .home-main .inviting-illustration {
+        max-inline-size: 65rem;
+    }
+
+    .conversation-stage {
+        max-inline-size: 55rem;
+    }
+
+    .conversation-sticker {
+        inline-size: clamp(9rem, 14vw, 13rem);
+    }
+}
+
+
+/* ========================================
+   HOME PAGE — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-copy-mobile.is-floating .mobile-copy-item {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .home-copy-sticker.is-flipping {
+        animation: none !important;
+    }
 }
 
 /* ========================================

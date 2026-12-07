@@ -18,29 +18,17 @@
     <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
     <script src="scripts/scripts.js" defer></script>
   </head>
-  <body>
-    <!-- YOUR HTML GOES HERE -->
+
+<body>
+
 
     <!-- =========================
-         LANDING VISUAL
-    ========================== -->
-
-    <main>
-
-
-         <!-- =========================
          NAVIGATION
     ========================== -->
 
-
-
-    <!-- ========================================
-         SHARED NAVIGATION
-    ======================================== -->
-
     <nav class="bottom-nav" aria-label="Main navigation">
 
-        <a href="index.html" class="nav-item">
+        <a href="index.html" class="nav-item" aria-current="page">
             <img
                 src="images/nav_icon_home.svg"
                 alt=""
@@ -49,11 +37,7 @@
             <span class="nav-label">Home</span>
         </a>
 
-        <a
-            href="make-cloud.html"
-            class="nav-item"
-            aria-current="page"
-        >
+        <a href="make-cloud.html" class="nav-item">
             <img
                 src="images/nav_icon_make_a_cloud.svg"
                 alt=""
@@ -83,53 +67,179 @@
     </nav>
 
 
-    <header class="site-header">
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
 
-    <h1 class="landing-heading">
-        Sometimes a cloud looks like a dinosaur.
-        Sometimes it looks like a sword!
-    </h1>
+    <main class="home-main">
 
-    </header>
-   <!-- INVITING SECTION -->
-<section class="inviting-section">
 
-    <div class="inviting-illustration">
+        <!-- =========================
+             HERO SECTION
+        ========================== -->
 
-        <!-- Conversation Bubble -->
-        <div class="conversation-bubble">
+        <header class="home-hero">
 
-            <img
-                src="images/conversation_bubble.svg"
-                alt=""
-                class="bubble-image"
+
+            <!-- DESKTOP / TABLET COPY CHAIN -->
+
+            <div
+                class="home-copy-desktop"
+                aria-label="Sometimes a cloud looks like a dinosaur. Sometimes it looks like a sword!"
             >
 
-            <p class="inviting-text">
-                Take a closer look, make your own cloud,
-                and discover the clouds floating above you.
-            </p>
+                <div class="home-copy-track">
 
-        </div>
+                    <!-- Dinosaur Copy -->
 
-        <!-- Dinosaur -->
-        <img
-            src="images/stickers_dinasor.svg"
-            alt="A colorful dinosaur sticker."
-            class="dinosaur-sticker"
-        >
+                    <p class="home-copy-line dinosaur-copy">
+                        <span class="copy-underline">
+                            Sometimes a cloud looks like a dinosaur.
+                        </span>
+                    </p>
 
-        <!-- Make a Cloud Button -->
-        <a href="make-cloud.html" class="make-cloud-button">
-            Make a Cloud
-        </a>
+                    <!-- Dinosaur Sticker -->
 
-    </div>
+                    <img
+                        src="images/stickers_dinasor.svg"
+                        alt=""
+                        class="home-copy-sticker dinosaur-copy-sticker"
+                        data-flip-sticker
+                    >
 
-</section>
+                    <!-- Sword Copy -->
+
+                    <p class="home-copy-line sword-copy">
+                        <span class="copy-underline">
+                            Sometimes it looks like a sword!
+                        </span>
+                    </p>
+
+                    <!-- Sword Sticker -->
+
+                    <img
+                        src="images/stickers_sword.svg"
+                        alt=""
+                        class="home-copy-sticker sword-copy-sticker"
+                        data-flip-sticker
+                    >
+
+                </div>
+
+            </div>
 
 
-</main>
+            <!-- MOBILE COPY GRID -->
+
+            <div
+                class="home-copy-mobile"
+                aria-label="Sometimes a cloud looks like a dinosaur. Sometimes it looks like a sword!"
+            >
+
+                <div class="home-copy-grid">
+
+
+                    <!-- Dinosaur Copy -->
+
+                    <p class="mobile-copy-item mobile-dinosaur-copy">
+                        Sometimes a cloud looks like a dinosaur.
+                    </p>
+
+
+                    <!-- Dinosaur Sticker -->
+
+                    <img
+                        src="images/stickers_dinasor.svg"
+                        alt=""
+                        class="mobile-copy-item mobile-dinosaur-sticker"
+                    >
+
+
+                    <!-- Sword Sticker -->
+
+                    <img
+                        src="images/stickers_sword.svg"
+                        alt=""
+                        class="mobile-copy-item mobile-sword-sticker"
+                    >
+
+
+                    <!-- Sword Copy -->
+
+                    <p class="mobile-copy-item mobile-sword-copy">
+                        Sometimes it looks like a sword!
+                    </p>
+
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =========================
+             INVITING SECTION
+        ========================== -->
+
+        <section class="inviting-section">
+
+            <div class="inviting-illustration">
+
+
+                <!-- Conversation Bubble + Rat -->
+
+                <div class="conversation-stage">
+
+
+                    <!-- Conversation Bubble -->
+
+                    <div class="conversation-bubble">
+
+                        <img
+                            src="images/conversation_bubble.svg"
+                            alt=""
+                            class="bubble-image"
+                        >
+
+                        <p class="inviting-text">
+                            Take a closer look, make your own cloud,
+                            and discover the clouds floating above you.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Desktop / Tablet Rat Sticker -->
+
+                    <img
+                        src="images/stickers_rat.svg"
+                        alt=""
+                        class="conversation-sticker"
+                    >
+
+                </div>
+
+
+
+                <!-- Make a Cloud Button -->
+
+                <a
+                    href="make-cloud.html"
+                    class="make-cloud-button"
+                >
+                    Make a Cloud
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
 
 
 
@@ -139,12 +249,16 @@
 
     <footer class="site-footer">
 
+
+        <!-- Disclaimer -->
+
         <p class="footer-disclaimer">
             This website is an experience designed to simplify how
             weather conditions affect clouds. The cloud visualizations
             are simplified representations and do not reflect the full
             complexity of real-world atmospheric processes.
         </p>
+
 
 
         <!-- Information References -->
@@ -154,6 +268,7 @@
             <h2>Information References</h2>
 
             <ul>
+
                 <li>
                     <a
                         href="https://education.nationalgeographic.org/resource/jet-stream/"
@@ -183,9 +298,11 @@
                         National Geographic Education – Cloud Cover
                     </a>
                 </li>
+
             </ul>
 
         </div>
+
 
 
         <!-- Visual Attribution -->
@@ -200,11 +317,10 @@
 
         </div>
 
+
     </footer>
 
 
-   
 </body>
-
 
 </html>
