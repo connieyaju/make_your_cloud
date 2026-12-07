@@ -533,7 +533,7 @@ NAVIGATION
 
     .home-main .inviting-illustration {
         max-inline-size: 55rem;
-        gap: 2rem;
+        gap: 15rem;
     }
 
     .conversation-stage {
@@ -544,7 +544,7 @@ NAVIGATION
     }
 
     .home-main .conversation-bubble {
-        inline-size: 85%;
+        inline-size: 80%;
         max-inline-size: none;
 
         margin-inline-start: auto;
@@ -555,23 +555,26 @@ NAVIGATION
         font-size: clamp(1.25rem, 2vw, 1.8rem);
     }
 
-    /* Rat at bubble bottom-left */
 
-    .conversation-sticker {
-        position: absolute;
+ /* Rat at bubble bottom-left */
 
-        display: block;
+.conversation-sticker {
+    position: absolute;
+    display: block;
 
-        inset-inline-start: 0;
-        inset-block-end: 0;
+    inset-inline-start: 30%;
+    inset-block-end: -10rem;
 
-        inline-size: clamp(7rem, 16vw, 12rem);
-        block-size: auto;
+    inline-size: clamp(7rem, 16vw, 12rem);
+    block-size: auto;
 
-        object-fit: contain;
-        z-index: 2;
-    }
+    object-fit: contain;
+    z-index: 2;
+
+    transform: translate(-45%, 10%);
 }
+}
+
 
 /* ========================================
    HOME PAGE — LARGE DESKTOP
@@ -599,9 +602,9 @@ NAVIGATION
         max-inline-size: 55rem;
     }
 
-    .conversation-sticker {
-        inline-size: clamp(9rem, 14vw, 13rem);
-    }
+.conversation-sticker {
+    inline-size: clamp(9rem, 14vw, 13rem);
+}
 }
 
 /* ========================================
