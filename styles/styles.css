@@ -157,9 +157,7 @@ NAVIGATION
 }
 
 .home-hero {
-    position: relative;
     inline-size: 100%;
-    background-color: #CDF0EA;
 }
 
 .home-copy-desktop {
@@ -881,7 +879,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   MAKE A CLOUD â€” INTRO
+   MAKE A CLOUD INTRO
 ======================================== */
 
 .make-cloud-intro {
@@ -1371,7 +1369,7 @@ RESPONSIVE: SMALL PHONES
     background-color: var(--white);
     color: #000;
 
-    border-radius: 50px;
+    border-radius: 14px;
 
     font-family: var(--font-main);
     font-size: clamp(0.9rem, 2.5vw, 1.1rem);
@@ -1810,7 +1808,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 /* ========================================
-   SCREEN 3 â€” RESULT PAGE
+   SCREEN 3 RESULT PAGE
 ======================================== */
 
 .cloud-identification-result {
