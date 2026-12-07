@@ -70,8 +70,6 @@ a {
     text-decoration: none;
 }
 
-
-
 /* ========================================
 NAVIGATION
 ======================================== */
@@ -171,7 +169,6 @@ NAVIGATION
 .home-copy-mobile {
     display: block;
 }
-
 
 /* ========================================
    HOME PAGE — MOBILE COPY GRID
@@ -307,7 +304,7 @@ NAVIGATION
     justify-content: center;
 
     inline-size: 100%;
-    padding-block: 0.1rem 3rem;
+    padding-block: 0rem 3rem;
     padding-inline: 5%;
 }
 
@@ -373,7 +370,6 @@ NAVIGATION
     margin-block-start: 0.5rem;
 }
 
-
 /* ========================================
    HOME PAGE — SMALL PHONES
 ======================================== */
@@ -403,7 +399,6 @@ NAVIGATION
         font-size: clamp(0.8rem, 3.8vw, 1rem);
     }
 }
-
 
 /* ========================================
    HOME PAGE — TABLET & DESKTOP
@@ -535,13 +530,12 @@ NAVIGATION
         }
     }
 
-
     /* ========================================
        DESKTOP INVITING SECTION
     ======================================== */
 
     .home-main .inviting-section {
-        padding-block: 6rem 7rem;
+        padding-block: 0.5rem 7rem;
         padding-inline: 5%;
     }
 
@@ -591,7 +585,6 @@ NAVIGATION
     }
 }
 
-
 /* ========================================
    HOME PAGE — LARGE DESKTOP
 ======================================== */
@@ -610,10 +603,6 @@ NAVIGATION
         inline-size: clamp(9rem, 13vw, 15rem);
     }
 
-    .home-main .inviting-section {
-        padding-block: 7rem 8rem;
-    }
-
     .home-main .inviting-illustration {
         max-inline-size: 65rem;
     }
@@ -624,23 +613,6 @@ NAVIGATION
 
     .conversation-sticker {
         inline-size: clamp(9rem, 14vw, 13rem);
-    }
-}
-
-
-/* ========================================
-   HOME PAGE — REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .home-copy-mobile.is-floating .mobile-copy-item {
-        animation: none !important;
-        transform: none !important;
-    }
-
-    .home-copy-sticker.is-flipping {
-        animation: none !important;
     }
 }
 
@@ -905,18 +877,6 @@ RESPONSIVE: SMALL PHONES
 
     .nav-item {
         font-size: 0.6875rem;
-    }
-}
-
-/* ========================================
-ACCESSIBILITY
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-item,
-    .nav-icon,
-    .make-cloud-button {
-        transition: none;
     }
 }
 
@@ -1480,7 +1440,6 @@ ACCESSIBILITY
         gap: 1rem;
     }
 
-
     .make-cloud-result {
         gap: 1.5rem;
         padding-block: 2rem 4rem;
@@ -1611,18 +1570,6 @@ ACCESSIBILITY
         font-size: clamp(1.5rem, 2vw, 2rem);
     }
 
-}
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .primary-button,
-    .secondary-button {
-        transition: none;
-    }
 }
 
 /* ========================================
@@ -1988,14 +1935,6 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   HIDDEN SCREENS
-======================================== */
-
-.whats-that-cloud-page [hidden] {
-    display: none !important;
-}
-
-/* ========================================
    LOADING AND ERROR MESSAGES
 ======================================== */
 
@@ -2165,12 +2104,8 @@ ACCESSIBILITY
     }
 }
 
-
-
-
-
 /* ========================================
-   CLOUD GUIDE ” MAIN LAYOUT
+   CLOUD GUIDE MAIN LAYOUT
 ======================================== */
 
 .cloud-guide-page {
@@ -2181,7 +2116,7 @@ ACCESSIBILITY
     inline-size: 100%;
     min-block-size: 100vh;
 
-    padding-block: 3rem;
+    padding-block: 0rem 3rem;
     padding-inline: 4%;
 
     overflow: hidden;
@@ -2214,7 +2149,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   CLOUD CARD ” DESKTOP / TABLET
+   CLOUD CARD DESKTOP / TABLET
 ======================================== */
 
 .cloud-guide-card {
@@ -2496,14 +2431,6 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   HIDDEN CARDS
-======================================== */
-
-.cloud-guide-page [hidden] {
-    display: none !important;
-}
-
-/* ========================================
    TABLET
 ======================================== */
 
@@ -2540,7 +2467,7 @@ ACCESSIBILITY
 }
 
 /* ========================================
-   MOBILE â€” PORTRAIT CARD
+   MOBILE PORTRAIT CARD
 ======================================== */
 
 @media (max-width: 599px) {
@@ -2566,7 +2493,7 @@ ACCESSIBILITY
         border-radius: 25px;
     }
 
-    /* NAME â€” TOP */
+    /* NAME TOP */
 
     .cloud-card-name {
         inset-block-start: 8%;
@@ -2584,7 +2511,7 @@ ACCESSIBILITY
         font-size: clamp(0.9rem, 4vw, 1.3rem);
     }
 
-    /* IMAGE â€” LARGE AND CENTERED */
+    /* IMAGE LARGE AND CENTERED */
 
     .cloud-card-image {
         inset-block-start: 25%;
@@ -2597,7 +2524,7 @@ ACCESSIBILITY
         border-radius: 20px;
     }
 
-    /* DESCRIPTION â€” OVERLAPS IMAGE */
+    /* DESCRIPTION OVERLAPS IMAGE */
 
     .cloud-card-description {
         inset-block-start: 61%;
@@ -2660,10 +2587,19 @@ ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+    .home-copy-mobile.is-floating .mobile-copy-item,
+    .home-copy-sticker.is-flipping {
+        animation: none !important;
+        transform: none !important;
+    }
 
+    .nav-item,
+    .nav-icon,
+    .make-cloud-button,
+    .primary-button,
+    .secondary-button,
     .cloud-guide-card,
     .cloud-carousel-indicators button {
         transition: none;
     }
-
 }
