@@ -113,199 +113,160 @@
 
     <main>
 
-        <!-- ========================================
-             SCREEN 1: MAKE A CLOUD
-        ======================================== -->
+<!-- ========================================
+     SCREEN 1: MAKE A CLOUD
+======================================== -->
+
 <section
     class="make-cloud-screen"
     id="make-cloud-screen"
     aria-label="Make your own cloud"
 >
-        
-<div
-    class="cloud-canvas"
-    id="cloud-canvas"
->
 
-    <svg
-        id="generated-cloud"
-        class="generated-cloud"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 50.66 26.94"
-        preserveAspectRatio="xMidYMid meet"
-        role="img"
-        aria-label="Your generated cloud"
-    >
+    <!-- Canvas + Sliders -->
+    <div class="make-cloud-workspace">
 
-        <!-- ALTITUDE: Move the cloud up or down -->
-        <g id="cloud-position">
+        <!-- Cloud Canvas -->
+        <div class="cloud-canvas" id="cloud-canvas">
 
-            <!-- WIND: Stretch the cloud horizontally -->
-            <g id="cloud-stretch">
-
-                <!-- TEMPERATURE: Prepare the cloud shape for adjustment -->
-                <g id="cloud-shape">
-
-                    <!-- HUMIDITY: Control cloud opacity -->
-                    <path
-                        id="cloud-outline"
-                        d="M6.02,26.94h37.83c3.75,0,6.81-3.05,6.81-6.81,0-2.77-1.71-5.26-4.24-6.3-.26-4.64-4.11-8.34-8.82-8.34-1.18,0-2.34.24-3.43.7-1.7-3.75-5.43-6.2-9.62-6.2-4.72,0-8.83,3.14-10.14,7.59-4.75-.6-8.86,2.88-9.36,7.4-2.87.46-5.07,2.95-5.07,5.94,0,3.32,2.7,6.02,6.02,6.02Z"
-                        fill="#fff"
-                        fill-opacity="1"
-                    />
-
+            <svg
+                id="generated-cloud"
+                class="generated-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 50.66 26.94"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-label="Your generated cloud"
+            >
+                <g id="cloud-position">
+                    <g id="cloud-stretch">
+                        <g id="cloud-shape">
+                            <path
+                                id="cloud-outline"
+                                d="M6.02,26.94h37.83c3.75,0,6.81-3.05,6.81-6.81,0-2.77-1.71-5.26-4.24-6.3-.26-4.64-4.11-8.34-8.82-8.34-1.18,0-2.34.24-3.43.7-1.7-3.75-5.43-6.2-9.62-6.2-4.72,0-8.83,3.14-10.14,7.59-4.75-.6-8.86,2.88-9.36,7.4-2.87.46-5.07,2.95-5.07,5.94,0,3.32,2.7,6.02,6.02,6.02Z"
+                                fill="#fff"
+                                fill-opacity="1"
+                            />
+                        </g>
+                    </g>
                 </g>
+            </svg>
 
-            </g>
-
-        </g>
-
-    </svg>
-
-</div>
-
-
-
-<!-- ========================================
-     CLOUD CONTROLS
-======================================== -->
-
-<div class="cloud-controls">
-
-    <!-- TEMPERATURE -->
-
-    <div class="slider-control">
-
-        <span class="slider-top-label">Warm</span>
-
-        <div class="slider-track">
-            <input
-                type="range"
-                id="temperature-slider"
-                name="temperature"
-                min="1"
-                max="4"
-                step="1"
-                value="2"
-            >
         </div>
 
-        <span class="slider-bottom-label">Cold</span>
+        <!-- Cloud Controls -->
+        <div class="cloud-controls">
 
-        <label for="temperature-slider">
-            Temperature
-        </label>
+            <!-- TEMPERATURE -->
+            <div class="slider-control">
+                <span class="slider-top-label">Warm</span>
 
-    </div>
+                <div class="slider-track">
+                    <input
+                        type="range"
+                        id="temperature-slider"
+                        name="temperature"
+                        min="1"
+                        max="4"
+                        step="1"
+                        value="2"
+                    >
+                </div>
 
+                <span class="slider-bottom-label">Cold</span>
 
-    <!-- HUMIDITY -->
-
-    <div class="slider-control">
-
-        <span class="slider-top-label">Humid</span>
-
-        <div class="slider-track">
-            <input
-                type="range"
-                id="humidity-slider"
-                name="humidity"
-                min="1"
-                max="4"
-                step="1"
-                value="2"
-            >
-        </div>
-
-        <span class="slider-bottom-label">Dry</span>
-
-        <label for="humidity-slider">
-            Humidity
-        </label>
-
-    </div>
-
-
-    <!-- ALTITUDE -->
-
-    <div class="slider-control">
-
-        <span class="slider-top-label">High</span>
-
-        <div class="slider-track">
-            <input
-                type="range"
-                id="altitude-slider"
-                name="altitude"
-                min="1"
-                max="4"
-                step="1"
-                value="2"
-            >
-        </div>
-
-        <span class="slider-bottom-label">Low</span>
-
-        <label for="altitude-slider">
-            Altitude
-        </label>
-
-    </div>
-
-
-    <!-- WIND -->
-
-    <div class="slider-control">
-
-        <span class="slider-top-label">Windy</span>
-
-        <div class="slider-track">
-            <input
-                type="range"
-                id="wind-slider"
-                name="wind"
-                min="1"
-                max="4"
-                step="1"
-                value="2"
-            >
-        </div>
-
-        <span class="slider-bottom-label">Calm</span>
-
-        <label for="wind-slider">
-            Wind
-        </label>
-
-    </div>
-
-</div>
-
- 
-
-            <!-- Making Screen Buttons -->
-
-            <div class="make-cloud-actions">
-
-                <button
-                    type="button"
-                    class="primary-button"
-                    id="make-my-cloud-button"
-                >
-                    Make My Cloud
-                </button>
-
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="reset-cloud-button"
-                >
-                    Start Again
-                </button>
-
+                <label for="temperature-slider">Temperature</label>
             </div>
 
-        </section>
+            <!-- HUMIDITY -->
+            <div class="slider-control">
+                <span class="slider-top-label">Humid</span>
+
+                <div class="slider-track">
+                    <input
+                        type="range"
+                        id="humidity-slider"
+                        name="humidity"
+                        min="1"
+                        max="4"
+                        step="1"
+                        value="2"
+                    >
+                </div>
+
+                <span class="slider-bottom-label">Dry</span>
+
+                <label for="humidity-slider">Humidity</label>
+            </div>
+
+            <!-- ALTITUDE -->
+            <div class="slider-control">
+                <span class="slider-top-label">High</span>
+
+                <div class="slider-track">
+                    <input
+                        type="range"
+                        id="altitude-slider"
+                        name="altitude"
+                        min="1"
+                        max="4"
+                        step="1"
+                        value="2"
+                    >
+                </div>
+
+                <span class="slider-bottom-label">Low</span>
+
+                <label for="altitude-slider">Altitude</label>
+            </div>
+
+            <!-- WIND -->
+            <div class="slider-control">
+                <span class="slider-top-label">Windy</span>
+
+                <div class="slider-track">
+                    <input
+                        type="range"
+                        id="wind-slider"
+                        name="wind"
+                        min="1"
+                        max="4"
+                        step="1"
+                        value="2"
+                    >
+                </div>
+
+                <span class="slider-bottom-label">Calm</span>
+
+                <label for="wind-slider">Wind</label>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Making Screen Buttons -->
+    <div class="make-cloud-actions">
+
+        <button
+            type="button"
+            class="primary-button"
+            id="make-my-cloud-button"
+        >
+            Make My Cloud
+        </button>
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="reset-cloud-button"
+        >
+            Start Again
+        </button>
+
+    </div>
+
+</section>
 
 
         <!-- ========================================
