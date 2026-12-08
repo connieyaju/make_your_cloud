@@ -157,7 +157,7 @@ html {
 }
 
 @media (max-width: 767px) {
-    .make-cloud-screen {
+    .make-cloud-workspace {
         scroll-snap-align: start;
     }
 }
