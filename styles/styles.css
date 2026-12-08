@@ -147,6 +147,21 @@ NAVIGATION
     border-radius: 0.5rem;
 }
 
+
+/* ========================================
+   MOBILE — SECTION SCROLL SNAP
+======================================== */
+
+html {
+    scroll-snap-type: y proximity;
+}
+
+@media (max-width: 767px) {
+    .make-cloud-screen {
+        scroll-snap-align: start;
+    }
+}
+
 /* ========================================
    HOME PAGE — HERO
 ======================================== */
