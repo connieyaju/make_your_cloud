@@ -20,7 +20,7 @@
       }
 
       .st4 {
-        opacity: .3;
+        opacity: .88;
       }
 
       .st5 {
@@ -42,7 +42,7 @@
   <ellipse class="st3" cx="418.01" cy="256.46" rx="208.14" ry="56.86" transform="translate(-72.16 271.86) rotate(-33.33)"/>
   <ellipse class="st3" cx="195.31" cy="329.2" rx="72.77" ry="92.23" transform="translate(-175.34 233.62) rotate(-44.86)"/>
   <ellipse class="st3" cx="418.01" cy="256.46" rx="208.14" ry="56.86" transform="translate(-72.16 271.86) rotate(-33.33)"/>
-  <ellipse class="st3" cx="588.42" cy="75.67" rx="36.84" ry="28.54" transform="translate(101.69 414.86) rotate(-42.2)"/>
+  <ellipse class="st3" cx="588.42" cy="75.66" rx="36.84" ry="28.54" transform="translate(101.69 414.87) rotate(-42.2)"/>
   <ellipse class="st3" cx="207.03" cy="400.51" rx="48.61" ry="91.76" transform="translate(-222.42 263.25) rotate(-44.94)"/>
   <ellipse class="st3" cx="123.42" cy="421.66" rx="91.74" ry="48.62" transform="translate(-229.73 160.29) rotate(-37.18)"/>
   <g class="st4">

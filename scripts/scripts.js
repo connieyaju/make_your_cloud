@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ========================================
-       1. DESKTOP / TABLET HORIZONTAL SCROLL
+       DESKTOP / TABLET HORIZONTAL SCROLL
     ======================================== */
 
     function updateHorizontalScroll() {
@@ -60,9 +60,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateHorizontalScroll();
     }
+/* ========================================
+   HOME PAGE — ILLUSTRATION SCROLL REVEAL
+======================================== */
 
+const revealIllustrations = document.querySelectorAll("[data-reveal]");
 
+function updateIllustrationReveal() {
 
+    if (isMobile.matches || prefersReducedMotion.matches) {
+        revealIllustrations.forEach((illustration) => {
+            illustration.classList.add("is-visible");
+        });
+        return;
+    }
 
+    const heroRect = homeHero.getBoundingClientRect();
+
+    revealIllustrations.forEach((illustration) => {
+
+        const rect = illustration.getBoundingClientRect();
+
+        const isVisible =
+            rect.left < window.innerWidth &&
+            rect.right > 0;
+
+        illustration.classList.toggle(
+            "is-visible",
+            isVisible && heroRect.top < 0
+        );
+
+    });
+}
+
+window.addEventListener("scroll", updateIllustrationReveal, {
+    passive: true
+});
+
+window.addEventListener("resize", updateIllustrationReveal);
+
+updateIllustrationReveal();
 
 });

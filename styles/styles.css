@@ -169,24 +169,26 @@ NAVIGATION
 }
 
 /* ========================================
-   HOME PAGE — MOBILE COPY GRID
+   HOME PAGE — MOBILE COPY 
 ======================================== */
 
 .home-copy-mobile {
     inline-size: 100%;
-    padding-block: 3rem 2rem;
+    min-block-size: 100dvh;
+    
     padding-inline: 6%;
+
+    display: flex;
+    align-items: center;
 }
 
 .home-copy-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto;
-
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-items: center;
+    justify-content: center;
 
-    gap: 1.5rem 0.75rem;
+    gap: 1.5rem;
     inline-size: 100%;
 }
 
@@ -196,103 +198,33 @@ NAVIGATION
 }
 
 .mobile-dinosaur-copy {
-    grid-column: 1;
-    grid-row: 1;
-
     color: var(--dark-green);
     font-family: var(--font-special);
-    font-size: clamp(1.2rem, 5.5vw, 2rem);
+    font-size: clamp(2rem, 9vw, 3.5rem);
     line-height: 1.4;
     text-align: start;
 }
 
 .mobile-dinosaur-sticker {
-    grid-column: 2;
-    grid-row: 1;
-
-    inline-size: 90%;
-    max-inline-size: 12rem;
-    object-fit: contain;
-}
-
-.mobile-sword-sticker {
-    grid-column: 1;
-    grid-row: 2;
-
     inline-size: 90%;
     max-inline-size: 12rem;
     object-fit: contain;
 }
 
 .mobile-sword-copy {
-    grid-column: 2;
-    grid-row: 2;
-
     color: var(--dark-green);
     font-family: var(--font-special);
-    font-size: clamp(1.2rem, 5.5vw, 2rem);
+    font-size: clamp(2rem, 9vw, 3.5rem);
     line-height: 1.4;
-    text-align: end;
-}
-/* ========================================
-   HOME PAGE — MOBILE FLOATING ANIMATION
-======================================== */
-
-.home-copy-mobile.is-floating .mobile-dinosaur-copy {
-    animation: dinosaur-copy-float 1.5s ease-in-out infinite;
+    text-align: start;
 }
 
-.home-copy-mobile.is-floating .mobile-dinosaur-sticker {
-    animation: dinosaur-sticker-float 1.5s ease-in-out infinite;
+.mobile-sword-sticker {
+    inline-size: 90%;
+    max-inline-size: 12rem;
+    object-fit: contain;
 }
 
-.home-copy-mobile.is-floating .mobile-sword-sticker {
-    animation: sword-sticker-float 1.5s ease-in-out infinite;
-}
-
-.home-copy-mobile.is-floating .mobile-sword-copy {
-    animation: sword-copy-float 1.5s ease-in-out infinite;
-}
-
-@keyframes dinosaur-copy-float {
-    0%, 100% {
-        transform: translateY(20px);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
-@keyframes dinosaur-sticker-float {
-    0%, 100% {
-        transform: translateY(-20px);
-    }
-
-    50% {
-        transform: translateY(20px);
-    }
-}
-
-@keyframes sword-sticker-float {
-    0%, 100% {
-        transform: translateY(-20px);
-    }
-
-    50% {
-        transform: translateY(20px);
-    }
-}
-
-@keyframes sword-copy-float {
-    0%, 100% {
-        transform: translateY(20px);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
-}
 /* ========================================
    HOME PAGE — INVITING SECTION
 ======================================== */
@@ -493,6 +425,63 @@ NAVIGATION
 
         will-change: transform;
     }
+
+    /* ========================================
+   HOME PAGE — CLOUD ILLUSTRATION REVEAL
+======================================== */
+
+.home-figure {
+    position: relative;
+    flex: 0 0 auto;
+
+    inline-size: clamp(7rem, 13vw, 13rem);
+}
+
+/* Existing cloud shape */
+
+.home-figure-cloud {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+/* Illustration layered over cloud */
+
+.home-figure-art {
+    position: absolute;
+    inset: 0;
+
+    inline-size: 100%;
+    block-size: 100%;
+
+    object-fit: contain;
+
+    z-index: 2;
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 2.5s ease;
+}
+
+.home-figure-art.is-visible {
+    opacity: 1;
+}
+
+/* Fade in when triggered */
+
+.home-figure-art.is-visible {
+    opacity: 1;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-figure-art {
+        transition: none;
+        transform: none;
+    }
+}
 
     /* ========================================
        DESKTOP INVITING SECTION
@@ -825,10 +814,6 @@ RESPONSIVE: SMALL PHONES
         font-size: 0.875rem;
     }
 
-    .dinosaur-sticker {
-        inline-size: 38%;
-    }
-
     .site-footer {
         font-size: 0.625rem;
     }
@@ -849,8 +834,13 @@ RESPONSIVE: SMALL PHONES
 
 .make-cloud-intro {
     inline-size: 100%;
-    padding-block: clamp(2rem, 5vw, 4rem) 1rem;
+    min-block-size: 100dvh;
+
     padding-inline: 4%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .make-cloud-message {
@@ -1174,12 +1164,13 @@ RESPONSIVE: SMALL PHONES
 ======================================== */
 
 .make-cloud-actions,
-.cloud-result-actions {
+.photo-preview-actions,
+.cloud-result-actions,
+.cloud-identification-actions {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
 
     gap: 0.5rem;
     inline-size: 100%;
@@ -1706,21 +1697,6 @@ RESPONSIVE: SMALL PHONES
     pointer-events: none;
 }
 
-/* Preview actions */
-
-.photo-preview-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-
-    inline-size: 100%;
-    gap: 0.5rem;
-}
-
-.photo-preview-actions .secondary-button {
-    min-inline-size: 0;
-}
 
 /* Privacy disclaimer */
 
@@ -1785,16 +1761,6 @@ RESPONSIVE: SMALL PHONES
    CLOUD IDENTIFICATION RESULT BUTTONS
 ======================================== */
 
-.cloud-identification-actions {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    inline-size: 100%;
-    margin-block-start: 0.5rem;
-}
 
 /* MOBILE */
 @media (max-width: 599px) {
@@ -2067,7 +2033,7 @@ RESPONSIVE: SMALL PHONES
     align-items: center;
 
     inline-size: 100%;
-    min-block-size: 90vh;
+    min-block-size: 100vh;
 
     padding-inline: 4%;
 
