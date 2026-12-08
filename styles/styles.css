@@ -2070,7 +2070,6 @@ RESPONSIVE: SMALL PHONES
     align-items: center;
 
     inline-size: 100%;
-    min-block-size: 100vh;
 
     padding-inline: 4%;
 
@@ -2355,6 +2354,8 @@ RESPONSIVE: SMALL PHONES
     inline-size: 100%;
 
     gap: clamp(0.5rem, 1.5vw, 0.75rem);
+
+    padding-block-start: 1rem;
 
 }
 
