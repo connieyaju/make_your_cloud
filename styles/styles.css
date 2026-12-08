@@ -1040,6 +1040,8 @@ RESPONSIVE: SMALL PHONES
 
     transform: translate(-50%, -50%) rotate(-90deg);
 
+    touch-action: pan-x;
+
     cursor: pointer;
 }
 
