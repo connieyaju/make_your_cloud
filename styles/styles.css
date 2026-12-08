@@ -1433,8 +1433,8 @@ RESPONSIVE: SMALL PHONES
         align-items: center;
 
         inline-size: 100%;
-        min-block-size: 100dvh;
         gap: 1rem;
+
     }
 
 }
