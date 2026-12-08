@@ -494,34 +494,6 @@ NAVIGATION
         will-change: transform;
     }
 
-    /* Card flip */
-
-    .home-copy-sticker.is-flipping {
-    animation: sticker-card-flip 2s ease-in-out 4;
-}
-
-    @keyframes sticker-card-flip {
-        0% {
-            transform: perspective(700px) rotateY(0deg);
-        }
-
-        25% {
-            transform: perspective(700px) rotateY(90deg);
-        }
-
-        50% {
-            transform: perspective(700px) rotateY(180deg);
-        }
-
-        75% {
-            transform: perspective(700px) rotateY(270deg);
-        }
-
-        100% {
-            transform: perspective(700px) rotateY(360deg);
-        }
-    }
-
     /* ========================================
        DESKTOP INVITING SECTION
     ======================================== */
@@ -2239,11 +2211,11 @@ RESPONSIVE: SMALL PHONES
 
 /* Different sticker for each card */
 .cloud-guide-card:nth-child(1)::before {
-    background-image: url("../images/stickers_fog.svg");
+    background-image: url("../images/stickers_mushroom.svg");
 }
 
 .cloud-guide-card:nth-child(2)::before {
-    background-image: url("../images/stickers_wolf.svg");
+    background-image: url("../images/stickers_kite.svg");
 }
 
 .cloud-guide-card:nth-child(3)::before {
@@ -2251,15 +2223,15 @@ RESPONSIVE: SMALL PHONES
 }
 
 .cloud-guide-card:nth-child(4)::before {
-    background-image: url("../images/stickers_ladybug.svg");
+    background-image: url("../images/stickers_butterfly.svg");
 }
 
 .cloud-guide-card:nth-child(5)::before {
-    background-image: url("../images/stickers_caterpillar.svg");
+    background-image: url("../images/stickers_hedgehog.svg");
 }
 
 .cloud-guide-card:nth-child(6)::before {
-    background-image: url("../images/stickers_hedgehog.svg");
+    background-image: url("../images/stickers_bird.svg");
 }
 
 /* ========================================

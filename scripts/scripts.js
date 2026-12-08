@@ -61,79 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
         updateHorizontalScroll();
     }
 
-/* ========================================
-   2. STICKER FLIP ANIMATION
-   Replay when scrolling back to the top
-======================================== */
 
-if (
-    flipStickers.length &&
-    !prefersReducedMotion.matches
-) {
-    // Play the initial flip when stickers enter the viewport
-    const stickerObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    playStickerFlip(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.5
-        }
-    );
 
-    flipStickers.forEach((sticker) => {
-        stickerObserver.observe(sticker);
-    });
 
-    // Replay when scrolling all the way back to the top
-    let hasScrolledDown = window.scrollY > 5;
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 5) {
-            hasScrolledDown = true;
-            return;
-        }
-
-        if (hasScrolledDown) {
-            hasScrolledDown = false;
-
-            flipStickers.forEach((sticker) => {
-                playStickerFlip(sticker);
-            });
-        }
-    }, {
-        passive: true
-    });
-
-    // Reset and restart the animation
-    function playStickerFlip(sticker) {
-        sticker.classList.remove("is-flipping");
-
-        // Force the browser to reset the animation
-        void sticker.offsetWidth;
-
-        sticker.classList.add("is-flipping");
-    }
-}
-
-    /* ========================================
-       3. MOBILE FLOATING ANIMATION
-    ======================================== */
-
-    if (
-        mobileCopy &&
-        isMobile.matches &&
-        !prefersReducedMotion.matches
-    ) {
-        mobileCopy.classList.add("is-floating");
-
-        window.setTimeout(() => {
-            mobileCopy.classList.remove("is-floating");
-        }, 10000);
-    }
 
 });
