@@ -2412,11 +2412,11 @@ RESPONSIVE: SMALL PHONES
     }
 
     .cloud-carousel {
-        gap: 0.5rem;
+        gap: 1rem;
     }
 
     .cloud-carousel-stage {
-        block-size: clamp(32rem, 145vw, 42rem);
+        block-size: clamp(29rem, 130vw, 38rem);
     }
 
     .cloud-guide-card {
