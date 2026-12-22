@@ -13,7 +13,6 @@ DESIGN SYSTEM
 :root {
     /* Colors */
     --white: #FFFFFF;
-    --dark-green: #43828F;
     --dark-blue: #4940B2;
     --light-green: #EAFCFF;
     --orange: #F4A427;
@@ -54,7 +53,7 @@ body {
     min-block-size: 100vh;
     padding-block-end: var(--nav-height);
 
-    background-color: #CDF0EA;
+    background-color: #005bb3;
 
     color: #000;
     font-family: var(--font-main);
@@ -98,7 +97,7 @@ NAVIGATION
     padding-block: 0.5rem;
     padding-inline: 0.5rem;
 
-    background-color: var(--light-green);
+    background-color: #8fd9fb;
 }
 
 .nav-item {
@@ -210,7 +209,7 @@ NAVIGATION
 }
 
 .mobile-dinosaur-copy {
-    color: var(--dark-green);
+    color: #FFFFFF;
     font-family: var(--font-special);
     font-size: clamp(2rem, 9vw, 3.5rem);
     line-height: 1.4;
@@ -224,7 +223,7 @@ NAVIGATION
 }
 
 .mobile-sword-copy {
-    color: var(--dark-green);
+    color: #FFFFFF;
     font-family: var(--font-special);
     font-size: clamp(2rem, 9vw, 3.5rem);
     line-height: 1.4;
@@ -409,8 +408,7 @@ NAVIGATION
     display: inline-block;
 
     color: var(--white);
-    background-color: #43828F;
-
+    
     padding-inline: 0.08em;
     line-height: 1.1;
     border-radius: 1rem;
@@ -589,7 +587,7 @@ FOOTER
     padding-block: 1.5rem;
     padding-inline: 7%;
 
-    background-color: var(--dark-blue);
+    background-color: #248c54;
     color: var(--white);
 
     font-family: var(--font-main);
@@ -743,7 +741,7 @@ RESPONSIVE: DESKTOP
     padding-block: 1rem;
     padding-inline: 8%;
 
-    background-color: var(--light-green);
+    background-color: #8fd9fb;
 }
 
     .nav-item {
@@ -1210,8 +1208,8 @@ RESPONSIVE: SMALL PHONES
     border: none;
     border-radius: 23px;
 
-    background-color: var(--dark-blue);
-    color: var(--white);
+    background-color: #8fd9fb;
+    color: black;
 
     font-family: var(--font-special);
     font-size: 0.9rem;
@@ -1231,7 +1229,7 @@ RESPONSIVE: SMALL PHONES
     .make-cloud-button:hover,
     .primary-button:hover,
     .secondary-button:hover {
-        background-color: var(--dark-orange);
+        background-color: #f3e308;
         transform: translateY(-0.25rem);
     }
 }
@@ -1245,7 +1243,7 @@ RESPONSIVE: SMALL PHONES
 /* KEYBOARD FOCUS */
 .primary-button:focus-visible,
 .secondary-button:focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid #f3e308;
     outline-offset: 3px;
 }
 
@@ -2377,7 +2375,7 @@ RESPONSIVE: SMALL PHONES
 }
 
 .cloud-carousel-indicators button.active {
-    background-color: #8b5cf6;
+    background-color: #8fd9fb;
 
     transform: scale(1.3);
 }
